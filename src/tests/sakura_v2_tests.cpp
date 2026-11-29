@@ -1,5 +1,4 @@
-#include "../core/CART/CART.h"
-#include "../core/CPU/CPU_6502.h"
+#include "../core/BUS/BUS.h"
 #include "../ui/state.h"
 #include <cassert>
 #include <iostream>
@@ -39,6 +38,7 @@ int main() {
   string smb = "roms/smb.nes";
   string smb3 = "roms/smb3.nes";
   string ng3 = "roms/ng3.nes";
+  string nestest = "roms/nestest.nes";
 
   cout << "STARTING CART TESTS...\n" << endl;
 
@@ -145,6 +145,14 @@ int main() {
 
   // Assert
   assert(!test_cpu->GET_FLAG(!CPU_6502::STATUS_FLAG::OVERFLOW));
+
+  cout << "\nNESTEST.NES...\n" << endl;
+  cartridge->READ_ROM(nestest);
+  BUS *bus = new BUS();
+  PPU_RP2C0X *ppu = new PPU_RP2C0X();
+  bus->CONNECT_CART(cartridge);
+  bus->CONNECT_CPU(test_cpu);
+  bus->CONNECT_PPU(ppu);
 
   return 0;
 }

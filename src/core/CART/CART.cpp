@@ -20,20 +20,19 @@ using namespace LogComponent; // AddLogEntry
 
 //==========================
 //
-// This namespace represents a NES cart. Currently I'm planning to start with
-// support for iNES 1.0 and Archaic iNES, since iNES 2.0 ROMs are backward
-// compatible, then eventually add support for iNES 2.0 This implemtation
-// includes many functions, there's about a helper function for parsing each
-// byte in the header. There are also functions for parsing each section of the
-// ROM (one for the header, one for PRG ROM, one for CHR ROM, etc). Finally
-// there's one fucntion that puts it all together that loads all the data and
-// flags into the object.
+// This class represents a NES cart. Currently supports archaic iNES, iNES, and
+// NES 2.0.
+//
+// Current flow: READ_ROM calls READ_HEADER, READ_HEADER then calls
+// READ_ROM_SIZE_INES then READ_FLAGS_INES if iNES or archaic iNES, or
+// READ_HEADER_NES_2 if NES 2.0. After the header is run the PRG and CHR ROM
+// sizes should be initialized, READ_ROM resumes execution and PRG ROM, CHR ROM,
+// and the trainer data (if present) are read into their respective containers.
 //
 //
 // As some flags are not commonly supported by emulators, not everything will be
-// implemented at first, only the necessary fucntions.
+// implemented at first, only the necessary functions.
 //
-// Current members: READ_HEADER,
 // NOTE: In this project when I say "5th bit" or "2nd bit", I am NOT starting
 // from index 0. For example, with 0000 0100 I would say the "3rd" bit is set
 //==========================
