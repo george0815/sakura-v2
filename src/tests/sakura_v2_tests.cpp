@@ -1,7 +1,9 @@
 #include "../core/BUS/BUS.h"
 #include "../ui/state.h"
 #include <cassert>
+#include <cstdint>
 #include <iostream>
+#include <sys/types.h>
 
 /*
  * I was wondering how I was going to implement tests for the CPU and I
@@ -146,13 +148,30 @@ int main() {
   // Assert
   assert(!test_cpu->GET_FLAG(!CPU_6502::STATUS_FLAG::OVERFLOW));
 
+  // START NESTEST ROM
+
   cout << "\nNESTEST.NES...\n" << endl;
   cartridge->READ_ROM(nestest);
   BUS *bus = new BUS();
   PPU_RP2C0X *ppu = new PPU_RP2C0X();
+
+  // Connect hardware
   bus->CONNECT_CART(cartridge);
+  cout << "\nROM LOADED" << endl;
   bus->CONNECT_CPU(test_cpu);
+  cout << "CPU CONNECTED" << endl;
   bus->CONNECT_PPU(ppu);
+  cout << "PPU CONNECTED\n" << endl;
+
+  // Mirror every 16KB. $C000 becomes $0000 and $FFFF becomes $3FFF
+  // NOTE: This will be handled properly by a mapper implementation later on,
+  // but for now I just want to test the PRG ROM was loaded correctly
+  uint8_t mapped_addr = 0xC000 & 0x3FFF;
+  assert(static_cast<int>(bus->PRG_ROM->at(mapped_addr)) ==
+         0x4C); // Assert that PRG ROM was loaded correctly. The byte at $C000
+                // should be 0x4C, which is the opcode for JMP with absolute
+                // addresssing.
+  cout << "NESTEST STARTING INSTRUCTION CONFIRMED\n" << endl;
 
   return 0;
 }

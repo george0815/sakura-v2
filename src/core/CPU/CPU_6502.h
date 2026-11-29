@@ -26,9 +26,9 @@ public:
   uint8_t Y = 0; // X Register
   uint8_t SP =
       0; // Stack Pointer, indexes into the stack at $0100 - $01FF (256 bytes)
-         // The NES uses an descending stack, which means that a value of FF for
-         // the stack pointer mean that its empty, and that pushing something to
-         // the stack will decrease the SP to FE.
+         // The NES uses a descending stack, which means that a value of FF for
+         // the stack pointer means that its empty, and that pushing something
+         // to the stack will decrease the SP to FE. Typically starts at 1FF
   uint8_t STATUS_REGISTER = 0; // Status Register
   uint16_t PC = 0;             // 2 byte program counter
 
