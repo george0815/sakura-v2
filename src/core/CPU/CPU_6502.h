@@ -24,7 +24,7 @@ public:
   uint8_t A = 0; // Accumulator
   uint8_t X = 0; // Y Register
   uint8_t Y = 0; // X Register
-  uint8_t S =
+  uint8_t SP =
       0; // Stack Pointer, indexes into the stack at $0100 - $01FF (256 bytes)
          // The NES uses an descending stack, which means that a value of FF for
          // the stack pointer mean that its empty, and that pushing something to
