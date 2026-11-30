@@ -1,0 +1,18 @@
+#include "MAPPER.h"
+#include <cstdint>
+
+// Sets the rom units, this is read from bytes 4,5, and 9 (NES 2.0), or just
+// bytes 4 and 5 (iNES)
+MAPPER::MAPPER(uint8_t prg_rom_units, uint8_t chr_rom_units) {
+
+  PRG_ROM_UNITS = prg_rom_units;
+  CHR_ROM_UNITS = chr_rom_units;
+
+  MAPPER_RESET();
+}
+
+// Stubs, implementation is not necessarry for base MAPPER class
+MAPPER::~MAPPER() {}
+void MAPPER::MAPPER_RESET() {}
+int MAPPER::IRQ_STATE() { return 0; }
+void MAPPER::IRQ_CLEAR() {}
