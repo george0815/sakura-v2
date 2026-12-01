@@ -229,6 +229,7 @@ int CART::READ_HEADER_NES_2() {
   if (prg_ram_size_shift_count == 0x00) {
     PRG_RAM_PRESENT = false;
   } else { // if shift count is not 0, 64 << shift value
+    PRG_RAM_PRESENT = true;
     PRG_RAM_SIZE = 0x40 << prg_ram_size_shift_count;
     PRG_RAM.resize(PRG_RAM_SIZE); // resize backing vector
     AddLogEntry(I18nObject.tr("PRG_RAM_SIZE:_") +
@@ -237,6 +238,7 @@ int CART::READ_HEADER_NES_2() {
   if (eeprom_size_shift_count == 0x00) {
     EEPROM_PRESENT = false;
   } else {
+    EEPROM_PRESENT = true;
     EEPROM_SIZE = 0x40 << eeprom_size_shift_count;
     AddLogEntry(I18nObject.tr("EEPROM_SIZE:_") +
                 to_string(EEPROM_SIZE / 0x400) + "KB");
@@ -244,12 +246,13 @@ int CART::READ_HEADER_NES_2() {
 
   // FLAGS 11
 
-  uint8_t chr_ram_size_shift_count = (FLAGS_10 & 0x0F);
-  uint8_t chr_nvram_size_shift_count = ((FLAGS_10 & 0xF0) >> 4);
+  uint8_t chr_ram_size_shift_count = (FLAGS_11 & 0x0F);
+  uint8_t chr_nvram_size_shift_count = ((FLAGS_11 & 0xF0) >> 4);
 
   if (chr_ram_size_shift_count == 0x00) {
     USES_CHR_RAM = false;
   } else { // if shift count is not 0, 64 << shift value
+    USES_CHR_RAM = true;
     CHR_RAM_SIZE = 0x40 << chr_ram_size_shift_count;
     CHR_RAM.resize(CHR_RAM_SIZE); // resize backing vector
     AddLogEntry(I18nObject.tr("CHR_RAM_SIZE:_") +
@@ -258,6 +261,7 @@ int CART::READ_HEADER_NES_2() {
   if (chr_nvram_size_shift_count == 0x00) {
     CHR_NVRAM_PRESENT = false;
   } else {
+    CHR_NVRAM_PRESENT = true;
     CHR_NVRAM_SIZE = 0x40 << chr_nvram_size_shift_count;
     AddLogEntry(I18nObject.tr("CHR_NVRAM_SIZE:_") +
                 to_string(CHR_NVRAM_SIZE / 0x400) + "KB");
@@ -491,7 +495,19 @@ int CART::READ_ROM(string file_name) {
     AddLogEntry(I18nObject.tr("CHR_ROM_LOADED"));
   }
 
-  // TODO: Implement playchoice (If I'm bored or have the time)
+  // Set mapper
+
+  // Get the amount of banks/ 16KB/8KB units for PRG/CHR ROM
+  uint8_t prg_rom_units = PRG_ROM_SIZE / 0x4000;
+  uint8_t chr_rom_units = CHR_ROM_SIZE / 0x2000;
+
+  switch (MAPPER_NUMBER) {
+
+  case 0x00: {
+    MAPPER_CHIP = new MAPPER_0(prg_rom_units, chr_rom_units, USES_CHR_RAM);
+    break;
+  }
+  }
 
   return 0;
 }
@@ -519,3 +535,9 @@ int CART::CHECK_HEADER(array<uint8_t, 4> bytes) {
     return -1;
   }
 }
+
+// Read/write data the address from the CPU matches the range for PRG ROM/CHR
+// ROM/RAM
+int CART_READ(uint16_t addr, uint8_t &data);
+
+int CART_WRITE(uint16_t addr, uint8_t data);

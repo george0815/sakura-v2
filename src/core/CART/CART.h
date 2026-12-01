@@ -1,3 +1,4 @@
+#include "MAPPERS/MAPPER_0.h"
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -59,6 +60,8 @@ public:
   //==========================
   //  MAPPER DATA/NAMETABLE MIRRORING
   //==========================
+
+  MAPPER *MAPPER_CHIP;
 
   uint16_t MAPPER_NUMBER; // Mappers extend the capabilities of the NES. For
                           // example it can utilize bank switching to allow a
@@ -217,4 +220,9 @@ public:
   // Verifies if the ROM is a valid ROM by checking the first 4 bytes of the
   // header
   int CHECK_HEADER(array<uint8_t, 4> bytes);
+
+  // Read/write data the address from the CPU matches the range for PRG ROM/CHR
+  // ROM/RAM
+  int CART_READ(uint16_t addr, uint8_t &data);
+  int CART_WRITE(uint16_t addr, uint8_t data);
 };

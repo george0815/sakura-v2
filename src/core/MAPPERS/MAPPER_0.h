@@ -4,7 +4,7 @@
 class MAPPER_0 : public MAPPER {
 
 public:
-  MAPPER_0(uint8_t prg_rom_units, uint8_t chr_rom_units);
+  MAPPER_0(uint8_t prg_rom_units, uint8_t chr_rom_units, bool uses_chr_ram);
   ~MAPPER_0();
 
   // Translates the address that the CPU is trying to access into the PRG ROM

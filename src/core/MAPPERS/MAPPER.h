@@ -19,7 +19,7 @@ class MAPPER {
 
 public:
   // Contructor that inits rom units
-  MAPPER(uint8_t prg_rom_units, uint8_t chr_rom_units);
+  MAPPER(uint8_t prg_rom_units, uint8_t chr_rom_units, bool uses_chr_ram);
   ~MAPPER(); // Destructor
 
 public:
@@ -45,4 +45,8 @@ public:
   // The amount of 8kb/16kb units that make up the PRG ROM/CHR ROM
   uint8_t PRG_ROM_UNITS;
   uint8_t CHR_ROM_UNITS;
+
+  // Whether the rom uses CHR RAM, I use an explicit bool rather than just
+  // checking the size of CHR ROM because some roms use both CHR RAM and CHR ROM
+  bool USES_CHR_RAM;
 };
