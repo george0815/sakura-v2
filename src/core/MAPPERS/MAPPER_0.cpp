@@ -6,6 +6,11 @@
 MAPPER_0::MAPPER_0(uint8_t prg_rom_units, uint8_t chr_rom_units)
     : MAPPER(prg_rom_units, chr_rom_units) {}
 
+// Stubs for reset and destructor 
+void MAPPER_0::MAPPER_RESET(){}
+MAPPER_0::~MAPPER_0(){}
+    
+
 // Translates the address that the CPU is trying to access into the PRG ROM
 // offset
 int MAPPER_0::MAPPER_CPU_READ(uint16_t addr, uint32_t &mapper_addr,

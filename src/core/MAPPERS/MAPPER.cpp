@@ -8,7 +8,6 @@ MAPPER::MAPPER(uint8_t prg_rom_units, uint8_t chr_rom_units) {
   PRG_ROM_UNITS = prg_rom_units;
   CHR_ROM_UNITS = chr_rom_units;
 
-  MAPPER_RESET();
 }
 
 // Stubs, implementation is not necessarry for base MAPPER class

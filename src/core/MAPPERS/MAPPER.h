@@ -22,20 +22,21 @@ public:
   MAPPER(uint8_t prg_rom_units, uint8_t chr_rom_units);
   ~MAPPER(); // Destructor
 
+public:
   // Translates the address that the CPU is trying to access into the PRG ROM
   // offset
   virtual int MAPPER_CPU_READ(uint16_t addr, uint32_t &mapper_addr,
-                              uint8_t &data);
+                              uint8_t &data) = 0;
   virtual int MAPPER_CPU_WRITE(uint16_t addr, uint32_t &mapper_addr,
-                               uint8_t data);
+                               uint8_t data) = 0;
 
   // Translates the address that the PPU is trying to access into the CHR ROM
   // offset
-  virtual int MAPPER_PPU_READ(uint16_t addr, uint32_t &mapper_addr);
-  virtual int MAPPER_PPU_WRITE(uint16_t addr, uint32_t &mapper_addr);
+  virtual int MAPPER_PPU_READ(uint16_t addr, uint32_t &mapper_addr) = 0;
+  virtual int MAPPER_PPU_WRITE(uint16_t addr, uint32_t &mapper_addr) = 0;
 
   // Reset
-  virtual void MAPPER_RESET();
+  virtual void MAPPER_RESET() = 0;
 
   // IRQ Handling
   virtual int IRQ_STATE();
