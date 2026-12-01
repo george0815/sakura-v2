@@ -223,6 +223,11 @@ public:
 
   // Read/write data the address from the CPU matches the range for PRG ROM/CHR
   // ROM/RAM
-  int CART_READ(uint16_t addr, uint8_t &data);
-  int CART_WRITE(uint16_t addr, uint8_t data);
+  int CART_CPU_READ(uint16_t addr, uint8_t &data);
+  int CART_CPU_WRITE(uint16_t addr, uint8_t data);
+
+  // Read/write data the address from the PPU matches the range for PRG ROM/CHR
+  // ROM/RAM
+  int CART_PPU_READ(uint16_t addr, uint8_t &data);
+  int CART_PPU_WRITE(uint16_t addr, uint8_t data);
 };
