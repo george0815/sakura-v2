@@ -538,16 +538,64 @@ int CART::CHECK_HEADER(array<uint8_t, 4> bytes) {
 
 // Read data the address from the CPU matches the range for PRG ROM/CHR
 // ROM/RAM
-int CART_CPU_READ(uint16_t addr, uint8_t &data) { return 0; }
+int CART::CART_CPU_READ(uint16_t addr, uint8_t &data) {
+
+  // Pass mapped address as ref
+  uint32_t mapped_addr;
+  if (MAPPER_CHIP->MAPPER_CPU_READ(addr, mapped_addr, data)) {
+
+    if (mapped_addr == 0xFFFFFFFF) {
+      return 0;
+    } else {
+      data = PRG_ROM[mapped_addr];
+      return 0;
+    }
+  }
+  return -1;
+}
 
 // Write data the address from the CPU matches the range for PRG ROM/CHR
 // ROM/RAM
-int CART_CPU_WRITE(uint16_t addr, uint8_t data) { return 0; }
+int CART::CART_CPU_WRITE(uint16_t addr, uint8_t data) {
+
+  // Pass mapped address as ref
+  uint32_t mapped_addr;
+  if (MAPPER_CHIP->MAPPER_CPU_WRITE(addr, mapped_addr, data)) {
+
+    if (mapped_addr == 0xFFFFFFFF) {
+      return 0;
+    } else {
+      PRG_ROM[mapped_addr] = data;
+      return 0;
+    }
+  }
+  return -1;
+}
 
 // Read data the address from the PPU matches the range for PRG ROM/CHR
 // ROM/RAM
-int CART_PPU_READ(uint16_t addr, uint8_t &data) { return 0; }
+int CART::CART_PPU_READ(uint16_t addr, uint8_t &data) {
+
+  // Pass mapped address as ref
+  uint32_t mapped_addr;
+  if (MAPPER_CHIP->MAPPER_PPU_READ(addr, mapped_addr)) {
+    data = CHR_ROM[mapped_addr];
+    return 0;
+  }
+
+  return -1;
+}
 
 // Write data the address from the PPU matches the range for PRG ROM/CHR
 // ROM/RAM
-int CART_PPU_WRITE(uint16_t addr, uint8_t data) { return 0; }
+int CART::CART_PPU_WRITE(uint16_t addr, uint8_t data) {
+
+  // Pass mapped address as ref
+  uint32_t mapped_addr;
+  if (MAPPER_CHIP->MAPPER_PPU_READ(addr, mapped_addr)) {
+    CHR_ROM[mapped_addr] = data;
+    return 0;
+  }
+
+  return -1;
+}
