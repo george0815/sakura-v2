@@ -1,4 +1,6 @@
 #include "CPU_6502.h"
+#include "BUS/BUS.h"
+#include <cstdint>
 
 void CPU_6502::NMI() { int test = 1 + 1; }
 
@@ -18,3 +20,12 @@ void CPU_6502::SET_FLAG(int flag) { (STATUS_REGISTER |= (1 << flag)); }
 // interrupt disable (bit 2, or "the 3rd bit"), 1 << 2 is 0000 0100, that
 // inverted is 1111 1011, and 1111 1110 & 1111 1011 = 1111 1010
 void CPU_6502::CLEAR_FLAG(int flag) { (STATUS_REGISTER &= ~(1 << flag)); }
+
+// Calls BUS's read function
+uint8_t CPU_6502::READ(uint16_t addr) { return NES_BUS->READ(addr); }
+/* Calls BUS's write function
+void CPU_6502::WRITE(uint16_t addr, uint8_t data) {
+  NES_BUS->WRITE(addr, data);
+}*/
+
+void CPU_6502::CONNECT_BUS(BUS *bus) { NES_BUS = bus; }

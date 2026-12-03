@@ -1,4 +1,5 @@
 
+#pragma once
 
 #include <cstdint>
 
@@ -12,10 +13,19 @@
 // work. An emulator is already pretty complicated to write so I wanted to make
 // things as simple as possible.
 
+class BUS;
+
 class CPU_6502 {
 
 public:
   CPU_6502();
+
+  /*-------------------------
+   * HARDWARE
+   ------------------------*/
+
+  BUS *NES_BUS;
+  void CONNECT_BUS(BUS *bus);
 
   /*-------------------------
    * REGISTERS
@@ -68,6 +78,13 @@ public:
   void SET_FLAG(int flag);
 
   void CLEAR_FLAG(int flag);
+
+  /*-------------------------
+   * READ/WRITE
+   ------------------------*/
+
+  uint8_t READ(uint16_t addr);
+  // void WRITE(uint16_t addr, uint8_t data);
 
   /*-------------------------
    * ADDRESSING MODES
