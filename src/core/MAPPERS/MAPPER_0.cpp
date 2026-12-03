@@ -1,6 +1,10 @@
 #include "MAPPER_0.h"
 #include <cstdint>
 
+// NOTE: With the exception of Family BASIC (a famicom game), mappaer 0 roms do
+// not use the 8KB WRAM/PRG RAM, this is why there is no handling for $6000 -
+// $7FFF
+
 // Constructor just sets the rom units, so leave blank and just call base class
 // constructor
 MAPPER_0::MAPPER_0(uint8_t prg_rom_units, uint8_t chr_rom_units,

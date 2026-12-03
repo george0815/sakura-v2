@@ -1,7 +1,6 @@
 #include "../core/BUS/BUS.h"
 #include "../ui/state.h"
 #include <cassert>
-#include <cstdint>
 #include <iostream>
 #include <sys/types.h>
 
@@ -166,11 +165,10 @@ int main() {
   // Mirror every 16KB. $C000 becomes $0000 and $FFFF becomes $3FFF
   // NOTE: This will be handled properly by a mapper implementation later on,
   // but for now I just want to test the PRG ROM was loaded correctly
-  uint8_t mapped_addr = 0xC000 & 0x3FFF;
-  assert(static_cast<int>(bus->PRG_ROM->at(mapped_addr)) ==
+  assert(static_cast<int>(bus->READ(0xC000)) ==
          0x4C); // Assert that PRG ROM was loaded correctly. The byte at $C000
-                // should be 0x4C, which is the opcode for JMP with absolute
-                // addresssing.
+  //  should be 0x4C, which is the opcode for JMP with absolute
+  //  addresssing.
   cout << "NESTEST STARTING INSTRUCTION CONFIRMED\n" << endl;
 
   return 0;

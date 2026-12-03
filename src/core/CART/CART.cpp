@@ -542,7 +542,7 @@ int CART::CART_CPU_READ(uint16_t addr, uint8_t &data) {
 
   // Pass mapped address as ref
   uint32_t mapped_addr;
-  if (MAPPER_CHIP->MAPPER_CPU_READ(addr, mapped_addr, data)) {
+  if (MAPPER_CHIP->MAPPER_CPU_READ(addr, mapped_addr, data) == 0) {
 
     if (mapped_addr == 0xFFFFFFFF) {
       return 0;

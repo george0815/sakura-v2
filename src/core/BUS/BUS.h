@@ -18,16 +18,13 @@ public:
   CPU_6502 *CPU;
   // Ricoh RP2C02/RP2C07
   PPU_RP2C0X *PPU;
+  // Cartridge
+  CART *ROM_CART;
 
   // Methods to connect hardware to bus;
   void CONNECT_CPU(CPU_6502 *cpu);
   void CONNECT_PPU(PPU_RP2C0X *ppu);
   void CONNECT_CART(CART *cart);
-
-  // PRG ROM, initialized when the cart is connected to the bus
-  vector<uint8_t> *PRG_ROM;
-  // CHR ROM, initialized when the cart is connected to the bus
-  vector<uint8_t> *CHR_ROM;
 
   // 2KB of internal RAM, range: $0000 - $07FF
   array<uint8_t, 2048> CPU_RAM;
