@@ -3,7 +3,16 @@
 
 //==========================
 //
-// TODO: Add more comments
+// The bus is where all hardware components connect to (ie: CPU, PPU, RAM, etc)
+//
+// The CPU_6502's read/write functions call the BUS's read/write functions and
+// depending on what range the address is in, the BUS will call one of the
+// read/write functions on the cart (well, it will always call it, but if the
+// address is not in the cart's range -1 will be return, and the bus will
+// read/write to some other component like the system RAM or the PPU) or
+// read/write data to other components on the BUS.
+//
+// The memory map/addressable ranges of the CPU are as follows: TODO: add later
 //
 //
 //
@@ -17,23 +26,28 @@ using namespace std;
 // CONNECTING HARDWARE
 //==========================
 
-// Connects the cartridge to the bus and loads the PRG and CHR ROM and RAM (if
-// present)
+// Connects the cartridge to the bus. PRG ROM/RAM and CHR ROM/RAM is access
+// through the cart's read/write functions.
 void BUS::CONNECT_CART(CART *cart) { ROM_CART = cart; }
 
-// Connects CPU to the bus
+// Connects CPU to the bus. CPU calls the bus's read/write functions.
 void BUS::CONNECT_CPU(CPU_6502 *cpu) { CPU = cpu; }
 
-// Connects PPU to the BUS
+// Connects PPU to the bus. NOTE: Haven't started on the PPU yet so the PPU
+// currently doesn't do anything
 void BUS::CONNECT_PPU(PPU_RP2C0X *ppu) { PPU = ppu; }
 
 //==========================
 // READING AND WRITING
-//==========================
+//=========================
 
-// TODO: Add more comments
+// Given an address, read data from the component that the addressable range
+// maps to and return it. First the read function on the cart is called. If the
+// address does not fall into the cart's address range then it returns -1, and
+// data is read from another component.
 uint8_t BUS::READ(uint16_t addr) {
 
+  // Will be passed as ref to cart so declare it here
   uint8_t data = 0x00;
 
   // If address falls into the CART range
