@@ -1,5 +1,13 @@
 #include "CPU_6502.h"
 
+// This file contains all the operations such as LDA, INX, CLC, etc
+// Each operation takes in an addr (usually recieved from the addr mode function
+// of a given instruction) and executes the necessary assignments/clears/sets
+// the necessary flags, etc
+
+// I organized them alphabetically rather than by function, although within each
+// alphabetical section they are actually organized by function lol
+
 // A - C
 
 void CPU_6502::ADC(uint16_t addr) {} // Add CPU_6502::with carry

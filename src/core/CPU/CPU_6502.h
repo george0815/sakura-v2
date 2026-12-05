@@ -91,10 +91,11 @@ public:
   struct INSTRUCTION {
 
     string MNEMONIC;
-    uint8_t CYLCES;          // size in bytes
-    uint16_t (*ADDR_MODE)(); // addressing mode, pointer to a function that
-                             // takes in no params and returns uint16_t
-    void (*OPERATION)(
+    uint8_t CYLCES; // size in bytes
+    uint16_t (
+        CPU_6502::*ADDR_MODE)(); // addressing mode, pointer to a function that
+                                 // takes in no params and returns uint16_t
+    void (CPU_6502::*OPERATION)(
         uint16_t addr); // Operation, pointer to function taking uint16_t
   };
 

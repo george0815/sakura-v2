@@ -9,14 +9,25 @@ CPU_6502::CPU_6502() {
 
   // lambda that just inserts an instruction at <opcode> index
   auto insert_inst = [this](uint8_t opcode, uint8_t cycles, string mnemonic,
-                            uint16_t (*addr_mode)(),
-                            void (*operation)(uint16_t addr)) {
+                            uint16_t (CPU_6502::*addr_mode)(),
+                            void (CPU_6502::*operation)(uint16_t addr)) {
     LOOKUP_TABLE[opcode] = INSTRUCTION{mnemonic, cycles, addr_mode, operation};
   };
 
   //==========================
   // SETUP LOOKUP TABLE
   //==========================
+
+  // ADC
+  insert_inst(0x69, 2, "ADC", &CPU_6502::IMMEDIATE, &CPU_6502::ADC);
+  insert_inst(0x65, 3, "ADC", &CPU_6502::ZERO_PAGE, &CPU_6502::ADC);
+  insert_inst(0x75, 4, "ADC", &CPU_6502::ZERO_PAGE_INDEXED_X, &CPU_6502::ADC);
+  insert_inst(0x6D, 4, "ADC", &CPU_6502::ABSOLUTE, &CPU_6502::ADC);
+
+  insert_inst(0x7D, 4, "ADC", &CPU_6502::ABSOLUTE_INDEXED_X, &CPU_6502::ADC);
+  insert_inst(0x79, 4, "ADC", &CPU_6502::ABSOLUTE_INDEXED_Y, &CPU_6502::ADC);
+  insert_inst(0x61, 6, "ADC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ADC);
+  insert_inst(0x71, 5, "ADC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ADC);
 }
 
 // Returns whether a flag in the status register (P) is set or clear
