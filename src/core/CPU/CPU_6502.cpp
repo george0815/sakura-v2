@@ -40,46 +40,46 @@ CPU_6502::CPU_6502() {
   insert_inst(0x21, 6, "AND", &CPU_6502::INDEXED_INDIRECT_X, &CPU_6502::AND);
   insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
 
-  // --- PAST HERE NOT DONE YET ---
-
   // ASL
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x0A, 2, "ASL", &CPU_6502::ACCUMULATOR, &CPU_6502::ASL);
+  insert_inst(0x06, 5, "ASL", &CPU_6502::ZERO_PAGE, &CPU_6502::ASL);
+  insert_inst(0x16, 6, "ASL", &CPU_6502::ZERO_PAGE_INDEXED_X, &CPU_6502::ASL);
+  insert_inst(0x0E, 6, "ASL", &CPU_6502::ABSOLUTE, &CPU_6502::ASL);
+  insert_inst(0x1E, 7, "ASL", &CPU_6502::ABSOLUTE_INDEXED_X, &CPU_6502::ASL);
 
   // BCC
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x90, 2, "BCC", &CPU_6502::RELATIVE, &CPU_6502::BCC);
 
   // BCS
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0xB0, 2, "BCS", &CPU_6502::RELATIVE, &CPU_6502::BCS);
 
   // BEQ
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0xF0, 2, "BEQ", &CPU_6502::RELATIVE, &CPU_6502::BEQ);
 
   // BIT
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x24, 3, "BIT", &CPU_6502::ABSOLUTE, &CPU_6502::BIT);
+  insert_inst(0x2C, 4, "BIT", &CPU_6502::ZERO_PAGE, &CPU_6502::BIT);
 
   // BMI
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x30, 2, "BMI", &CPU_6502::RELATIVE, &CPU_6502::BMI);
 
   // BNE
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0xD0, 2, "BNE", &CPU_6502::RELATIVE, &CPU_6502::BNE);
 
   // BPL
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x10, 2, "BPL", &CPU_6502::RELATIVE, &CPU_6502::BPL);
+
+  // --- PAST HERE NOT DONE YET ---
 
   // BRK
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 5, "BRK", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 5, "BRK", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
 
   // BVC
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 5, "BVC", &CPU_6502::RELATIVE, &CPU_6502::AND);
 
   // BVS
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 5, "BVS", &CPU_6502::RELATIVE, &CPU_6502::AND);
 
   // CLC
   insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
