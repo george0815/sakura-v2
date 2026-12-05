@@ -1,4 +1,5 @@
 #include "BUS.h"
+#include "CPU/CPU_6502.h"
 #include <cstdint>
 
 //==========================
@@ -13,8 +14,6 @@
 // read/write data to other components on the BUS.
 //
 // The memory map/addressable ranges of the CPU are as follows: TODO: add later
-//
-//
 //
 //
 //
@@ -54,4 +53,16 @@ uint8_t BUS::READ(uint16_t addr) {
   if (ROM_CART->CART_CPU_READ(addr, data) == 0) {
   }
   return data;
+}
+
+//==========================
+// MISC FUNCTIONS
+//==========================
+
+void BUS::CLOCK() {
+
+  // Clock PPU
+
+  // Clock CPU every 3 cycles (PPU runs 3 times faster than the CPU, so the CPU
+  // clock function is only called 1/3rd of the time)
 }

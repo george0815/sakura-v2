@@ -41,4 +41,7 @@ public:
   // Reads from a location in memory and returns the data at the address, used
   // also by the CPU
   uint8_t READ(uint16_t addr);
+
+  // Main loop, calls APU, PPU, and CPU clock funcitons
+  void CLOCK();
 };

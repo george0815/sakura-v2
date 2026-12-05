@@ -4,7 +4,20 @@
 
 void CPU_6502::NMI() { int test = 1 + 1; }
 
-CPU_6502::CPU_6502() { NMI(); }
+// Constructor, just sets up lookup table
+CPU_6502::CPU_6502() {
+
+  // lambda that just inserts an instruction at <opcode> index
+  auto insert_inst = [this](uint8_t opcode, uint8_t cycles, string mnemonic,
+                            uint16_t (*addr_mode)(),
+                            void (*operation)(uint16_t addr)) {
+    LOOKUP_TABLE[opcode] = INSTRUCTION{mnemonic, cycles, addr_mode, operation};
+  };
+
+  //==========================
+  // SETUP LOOKUP TABLE
+  //==========================
+}
 
 // Returns whether a flag in the status register (P) is set or clear
 bool CPU_6502::GET_FLAG(int flag) { return (STATUS_REGISTER & (1 << flag)); }

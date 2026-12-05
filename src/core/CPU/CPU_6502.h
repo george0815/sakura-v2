@@ -1,7 +1,9 @@
 
 #pragma once
 
+#include <array>
 #include <cstdint>
+#include <string>
 
 // Main class representing the MOS 6502 CPU. For this emulator I went with a
 // lookup table appraach with the opcodes as oppossed to the mega-switch
@@ -12,6 +14,8 @@
 // design. This is not production code and creating getters and setters is extra
 // work. An emulator is already pretty complicated to write so I wanted to make
 // things as simple as possible.
+
+using namespace std; // string
 
 class BUS;
 
@@ -47,7 +51,7 @@ public:
     CARRY = 1 << 0,
     ZERO = 1 << 1,
     INT_DISABLE = 1 << 2,
-    DEC = 1 << 3,
+    DECIMAL = 1 << 3,
     B_FLAG = 1 << 4,
     // The 6th bit has not effect, technically neither does the b flag but the
     // 6th is literally always pushed as 1
@@ -73,11 +77,29 @@ public:
 
   void BRANCH();
 
+  // Returns whether a given flag in the status register is set
   bool GET_FLAG(int flag);
 
+  // Sets a given flag in the status register is set
   void SET_FLAG(int flag);
 
+  // Clears a given flag in the status register is set
   void CLEAR_FLAG(int flag);
+
+  // Instruction struct, lookup table is an array where the index is the opcodde
+  // (for ex $A9 for LDA with immediate addressing)
+  struct INSTRUCTION {
+
+    string MNEMONIC;
+    uint8_t CYLCES;          // size in bytes
+    uint16_t (*ADDR_MODE)(); // addressing mode, pointer to a function that
+                             // takes in no params and returns uint16_t
+    void (*OPERATION)(
+        uint16_t addr); // Operation, pointer to function taking uint16_t
+  };
+
+  // Lookup table, vector of INSTRUCTION
+  array<INSTRUCTION, 256> LOOKUP_TABLE;
 
   /*-------------------------
    * READ/WRITE
@@ -139,13 +161,104 @@ public:
    ------------------------*/
 
   // Opcodes are declared alphabetically rather than by the type of operation.
-  // Easier for me to navigate that way.
+  // Easier for me to navigate that way. Although within each alphabetical
+  // section they are grouped by fucntion.
 
   // A - C
 
-  void ADC(uint16_t addr);
+  void ADC(uint16_t addr); // Add with carry
+  void AND(uint16_t addr); // Bitwise AND
+  void ASL(uint16_t addr); // Arithmetic shift left
+
+  // Branching
+  void BCC(uint16_t addr); // Branch if carry clear
+  void BCS(uint16_t addr); // Branch if carry set
+  void BEQ(uint16_t addr); // Branch if equal
+  void BMI(uint16_t addr); // Branch if minus
+  void BNE(uint16_t addr); // Branch if not equal
+  void BPL(uint16_t addr); // Branch if plus
+  void BVC(uint16_t addr); // Branch if overflow clear
+  void BVS(uint16_t addr); // Branch if overflow set
+
+  void BRK(uint16_t addr); // Break (software IRQ)
+
+  void BIT(uint16_t addr); // Bit test
+
+  // Clear
+  void CLC(uint16_t addr); // Clear carry
+  void CLD(uint16_t addr); // Clear decimal
+  void CLI(uint16_t addr); // Clear interrupt disable
+  void CLV(uint16_t addr); // Clear overflow
+
+  // Compare
+  void CMP(uint16_t addr); // Compare A
+  void CPX(uint16_t addr); // Compare X
+  void CPY(uint16_t addr); // Compare Y
 
   // D - L
 
-  // N - T
+  // Decrement
+  void DEC(uint16_t addr); // Decrement memory
+  void DEX(uint16_t addr); // Decrement X
+  void DEY(uint16_t addr); // Decrement Y
+
+  void EOR(uint16_t addr); // Bitware exclusive OR
+
+  // Increment
+  void INC(uint16_t addr); // Increment memory
+  void INX(uint16_t addr); // Increment X
+  void INY(uint16_t addr); // Increment Y
+
+  // Jumping
+  void JMP(uint16_t addr); // Jump
+  void JSR(uint16_t addr); // Jump to subroutine
+
+  // Loading
+  void LDA(uint16_t addr); // Loads memory value into the accumulator
+  void LDX(uint16_t addr); // Loads memory value into the X register
+  void LDY(uint16_t addr); // Loads memory value into the Y register
+
+  void LSR(uint16_t addr); // Logical shift right
+
+  // M - T
+
+  void NOP(uint16_t addr); // No operation
+
+  void ORA(uint16_t addr); // Bitwise OR
+
+  // Stack operations
+  void PHA(uint16_t addr); // Push A to stack
+  void PHP(uint16_t addr); // Push processor status to stack
+  void PLA(uint16_t addr); // Pull A from stack
+  void PLP(uint16_t addr); // Pull processor status from stack
+
+  // Q - Z
+
+  // Rotate
+  void ROL(uint16_t addr); // Rotate left
+  void ROR(uint16_t addr); // Rotate right
+
+  // Return
+  void RTI(uint16_t addr); // Return from interrupt
+  void RTS(uint16_t addr); // Return from subroutine
+
+  void SBC(uint16_t addr); // Subtract with carry
+
+  // Set
+  void SEC(uint16_t addr); // Set carry
+  void SED(uint16_t addr); // Set decimal
+  void SEI(uint16_t addr); // Set interrupt disable
+
+  // Store
+  void STA(uint16_t addr); // Store accumulator to a location in memory
+  void STX(uint16_t addr); // Store X register to a location in memory
+  void STY(uint16_t addr); // Store Y register to a location in memory
+
+  // Transfer
+  void TAX(uint16_t addr); // Transfer accumulator value to the X register
+  void TAY(uint16_t addr); // Transfer accumulator value to the Y register
+  void TSX(uint16_t addr); // Transfer stack pointer value to the X register
+  void TXA(uint16_t addr); // Transfer X register value to the accumulator
+  void TXS(uint16_t addr); // Transfer X register value to the stack pointer
+  void TYA(uint16_t addr); // Transfer Y register value to the accumulator
 };
