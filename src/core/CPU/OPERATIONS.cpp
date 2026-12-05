@@ -1,0 +1,106 @@
+#include "CPU_6502.h"
+
+// A - C
+
+void CPU_6502::ADC(uint16_t addr) {} // Add CPU_6502::with carry
+void CPU_6502::AND(uint16_t addr) {} // Bitwise AND
+void CPU_6502::ASL(uint16_t addr) {} // Arithmetic shift left
+
+// Branching
+void CPU_6502::BCC(uint16_t addr) {} // Branch if carry clear
+void CPU_6502::BCS(uint16_t addr) {} // Branch if carry set
+void CPU_6502::BEQ(uint16_t addr) {} // Branch if equal
+void CPU_6502::BMI(uint16_t addr) {} // Branch if minus
+void CPU_6502::BNE(uint16_t addr) {} // Branch if not equal
+void CPU_6502::BPL(uint16_t addr) {} // Branch if plus
+void CPU_6502::BVC(uint16_t addr) {} // Branch if overflow clear
+void CPU_6502::BVS(uint16_t addr) {} // Branch if overflow set
+
+void CPU_6502::BRK(uint16_t addr) {} // Break (software IRQ)
+
+void CPU_6502::BIT(uint16_t addr) {} // Bit test
+
+// Clear
+void CPU_6502::CLC(uint16_t addr) {} // Clear carry
+void CPU_6502::CLD(uint16_t addr) {} // Clear decimal
+void CPU_6502::CLI(uint16_t addr) {} // Clear interrupt disable
+void CPU_6502::CLV(uint16_t addr) {} // Clear overflow
+
+// Compare
+void CPU_6502::CMP(uint16_t addr) {} // Compare A
+void CPU_6502::CPX(uint16_t addr) {} // Compare X
+void CPU_6502::CPY(uint16_t addr) {} // Compare Y
+
+// d CPU_6502::- L
+
+// Decrement
+void CPU_6502::DEC(uint16_t addr) {} // Decrement memory
+void CPU_6502::DEX(uint16_t addr) {} // Decrement X
+void CPU_6502::DEY(uint16_t addr) {} // Decrement Y
+
+void CPU_6502::EOR(uint16_t addr) {} // Bitware exclusive OR
+
+// Increment
+void CPU_6502::INC(uint16_t addr) {} // Increment memory
+void CPU_6502::INX(uint16_t addr) {} // Increment X
+void CPU_6502::INY(uint16_t addr) {} // Increment Y
+
+// Jumping
+void CPU_6502::JMP(uint16_t addr) {} // Jump
+void CPU_6502::JSR(uint16_t addr) {} // Jump to subroutine
+
+// Loading
+void CPU_6502::LDA(uint16_t addr) {} // Loads memory value into the accumulator
+void CPU_6502::LDX(uint16_t addr) {} // Loads memory value into the X register
+void CPU_6502::LDY(uint16_t addr) {} // Loads memory value into the Y register
+
+void CPU_6502::LSR(uint16_t addr) {} // Logical shift right
+
+// M - T
+
+void CPU_6502::NOP(uint16_t addr) {} // No operation
+
+void CPU_6502::ORA(uint16_t addr) {} // Bitwise OR
+
+// Stack operations
+void CPU_6502::PHA(uint16_t addr) {} // Push A to stack
+void CPU_6502::PHP(uint16_t addr) {} // Push processor status to stack
+void CPU_6502::PLA(uint16_t addr) {} // Pull A from stack
+void CPU_6502::PLP(uint16_t addr) {} // Pull processor status from stack
+
+// Q - Z
+
+// Rotate
+void CPU_6502::ROL(uint16_t addr) {} // Rotate left
+void CPU_6502::ROR(uint16_t addr) {} // Rotate right
+
+// Return
+void CPU_6502::RTI(uint16_t addr) {} // Return from interrupt
+void CPU_6502::RTS(uint16_t addr) {} // Return from subroutine
+
+void CPU_6502::SBC(uint16_t addr) {} // Subtract with carry
+
+// Set
+void CPU_6502::SEC(uint16_t addr) {} // Set carry
+void CPU_6502::SED(uint16_t addr) {} // Set decimal
+void CPU_6502::SEI(uint16_t addr) {} // Set interrupt disable
+
+// Store
+void CPU_6502::STA(uint16_t addr) {
+} // Store accumulator to a location in memory
+void CPU_6502::STX(uint16_t addr) {} // Store X register to a location in memory
+void CPU_6502::STY(uint16_t addr) {} // Store Y register to a location in memory
+
+// Transfer
+void CPU_6502::TAX(uint16_t addr) {
+} // Transfer accumulator value to the X register
+void CPU_6502::TAY(uint16_t addr) {
+} // Transfer accumulator value to the Y register
+void CPU_6502::TSX(uint16_t addr) {
+} // Transfer stack pointer value to the X register
+void CPU_6502::TXA(uint16_t addr) {
+} // Transfer X register value to the accumulator
+void CPU_6502::TXS(uint16_t addr) {
+} // Transfer X register value to the stack pointer
+void CPU_6502::TYA(uint16_t addr) {
+} // Transfer Y register value to the accumulator
