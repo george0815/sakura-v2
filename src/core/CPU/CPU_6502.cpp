@@ -26,8 +26,19 @@ CPU_6502::CPU_6502() {
 
   insert_inst(0x7D, 4, "ADC", &CPU_6502::ABSOLUTE_INDEXED_X, &CPU_6502::ADC);
   insert_inst(0x79, 4, "ADC", &CPU_6502::ABSOLUTE_INDEXED_Y, &CPU_6502::ADC);
-  insert_inst(0x61, 6, "ADC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ADC);
+  insert_inst(0x61, 6, "ADC", &CPU_6502::INDEXED_INDIRECT_X, &CPU_6502::ADC);
   insert_inst(0x71, 5, "ADC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ADC);
+
+  // AND
+  insert_inst(0x29, 2, "AND", &CPU_6502::IMMEDIATE, &CPU_6502::AND);
+  insert_inst(0x25, 3, "AND", &CPU_6502::ZERO_PAGE, &CPU_6502::AND);
+  insert_inst(0x35, 4, "AND", &CPU_6502::ZERO_PAGE_INDEXED_X, &CPU_6502::AND);
+  insert_inst(0x2D, 4, "AND", &CPU_6502::ABSOLUTE, &CPU_6502::AND);
+
+  insert_inst(0x3D, 4, "AND", &CPU_6502::ABSOLUTE_INDEXED_X, &CPU_6502::AND);
+  insert_inst(0x39, 4, "AND", &CPU_6502::ABSOLUTE_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x21, 6, "AND", &CPU_6502::INDEXED_INDIRECT_X, &CPU_6502::AND);
+  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
 }
 
 // Returns whether a flag in the status register (P) is set or clear
