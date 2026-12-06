@@ -114,177 +114,177 @@ CPU_6502::CPU_6502() {
   // --- PAST HERE NOT DONE YET ---
 
   // DEC
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 5, "DEC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::DEC);
+  insert_inst(0x31, 6, "DEC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::DEC);
+  insert_inst(0x31, 6, "DEC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::DEC);
+  insert_inst(0x31, 7, "DEC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::DEC);
 
   // DEX
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "DEX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::DEX);
 
   // DEY
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "DEY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::DEY);
 
   // EOR
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
+  insert_inst(0x31, 3, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
+  insert_inst(0x31, 4, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
+  insert_inst(0x31, 4, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
+  insert_inst(0x31, 4, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
+  insert_inst(0x31, 4, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
+  insert_inst(0x31, 6, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
+  insert_inst(0x31, 5, "EOR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::EOR);
 
   // INC
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 5, "INC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::INC);
+  insert_inst(0x31, 6, "INC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::INC);
+  insert_inst(0x31, 6, "INC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::INC);
+  insert_inst(0x31, 7, "INC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::INC);
 
   // INX
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "INX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::INX);
 
   // INY
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "INY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::INY);
 
   // JMP
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 3, "JMP", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::JMP);
+  insert_inst(0x31, 5, "JMP", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::JMP);
 
   // JSR
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 6, "JSR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::JSR);
 
   // LDA
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
+  insert_inst(0x31, 3, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
+  insert_inst(0x31, 4, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
+  insert_inst(0x31, 4, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
+  insert_inst(0x31, 4, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
+  insert_inst(0x31, 4, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
+  insert_inst(0x31, 6, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
+  insert_inst(0x31, 5, "LDA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDA);
 
   // LDX
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "LDX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDX);
+  insert_inst(0x31, 3, "LDX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDX);
+  insert_inst(0x31, 4, "LDX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDX);
+  insert_inst(0x31, 4, "LDX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDX);
+  insert_inst(0x31, 4, "LDX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDX);
 
   // LDY
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "LDY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDY);
+  insert_inst(0x31, 3, "LDY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDY);
+  insert_inst(0x31, 4, "LDY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDY);
+  insert_inst(0x31, 4, "LDY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDY);
+  insert_inst(0x31, 4, "LDY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LDY);
 
   // LSR
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "LSR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LSR);
+  insert_inst(0x31, 5, "LSR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LSR);
+  insert_inst(0x31, 6, "LSR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LSR);
+  insert_inst(0x31, 6, "LSR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LSR);
+  insert_inst(0x31, 7, "LSR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::LSR);
 
   // NOP
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "NOP", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::NOP);
 
   // ORA
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
+  insert_inst(0x31, 3, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
+  insert_inst(0x31, 4, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
+  insert_inst(0x31, 4, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
+  insert_inst(0x31, 4, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
+  insert_inst(0x31, 4, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
+  insert_inst(0x31, 6, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
+  insert_inst(0x31, 5, "ORA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ORA);
 
   // PHA
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 3, "PHA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::PHA);
 
   // PHP
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 3, "PHP", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::PHP);
 
   // PLA
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 4, "PLA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::PLA);
 
   // PLP
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 4, "PLP", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::PLP);
 
   // ROL
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "ROL", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROL);
+  insert_inst(0x31, 5, "ROL", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROL);
+  insert_inst(0x31, 6, "ROL", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROL);
+  insert_inst(0x31, 6, "ROL", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROL);
+  insert_inst(0x31, 7, "ROL", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROL);
 
   // ROR
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "ROR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROR);
+  insert_inst(0x31, 5, "ROR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROR);
+  insert_inst(0x31, 6, "ROR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROR);
+  insert_inst(0x31, 6, "ROR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROR);
+  insert_inst(0x31, 7, "ROR", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::ROR);
 
   // RTI
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 6, "RTI", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::RTI);
 
   // RTS
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 6, "RTS", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::RTS);
 
   // SBC
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
+  insert_inst(0x31, 3, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
+  insert_inst(0x31, 4, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
+  insert_inst(0x31, 4, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
+  insert_inst(0x31, 4, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
+  insert_inst(0x31, 4, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
+  insert_inst(0x31, 6, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
+  insert_inst(0x31, 5, "SBC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SBC);
 
   // SEC
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "SEC", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SEC);
 
   // SED
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "SED", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SED);
 
   // SEI
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "SEI", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::SEI);
 
   // STA
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 3, "STA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STA);
+  insert_inst(0x31, 4, "STA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STA);
+  insert_inst(0x31, 4, "STA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STA);
+  insert_inst(0x31, 5, "STA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STA);
+  insert_inst(0x31, 5, "STA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STA);
+  insert_inst(0x31, 6, "STA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STA);
+  insert_inst(0x31, 6, "STA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STA);
 
   // STX
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 3, "STX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STX);
+  insert_inst(0x31, 4, "STX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STX);
+  insert_inst(0x31, 4, "STX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STX);
 
   // STY
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 3, "STY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STY);
+  insert_inst(0x31, 4, "STY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STY);
+  insert_inst(0x31, 4, "STY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::STY);
 
   // TAX
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "TAX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::TAX);
 
   // TAY
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "TAY", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::TAY);
 
   // TSX
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "TSX", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::TSX);
 
   // TXA
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "TXA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::TXA);
 
   // TXS
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "TXS", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::TXS);
 
   // TYA
-  insert_inst(0x31, 5, "AND", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::AND);
+  insert_inst(0x31, 2, "TYA", &CPU_6502::INDIRECT_INDEXED_Y, &CPU_6502::TYA);
 }
 
 // Returns whether a flag in the status register (P) is set or clear
