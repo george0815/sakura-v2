@@ -287,6 +287,10 @@ CPU_6502::CPU_6502() {
   insert_inst(0x98, 2, "TYA", &CPU_6502::IMPLIED, &CPU_6502::TYA);
 }
 
+/*---------------------------------
+ * FLAG HELPER FUNCTIONS
+---------------------------------*/
+
 // Returns whether a flag in the status register (P) is set or clear
 bool CPU_6502::GET_FLAG(int flag) { return (STATUS_REGISTER & (1 << flag)); }
 
@@ -302,11 +306,47 @@ void CPU_6502::SET_FLAG(int flag) { (STATUS_REGISTER |= (1 << flag)); }
 // inverted is 1111 1011, and 1111 1110 & 1111 1011 = 1111 1010
 void CPU_6502::CLEAR_FLAG(int flag) { (STATUS_REGISTER &= ~(1 << flag)); }
 
+/*---------------------------------
+ * READ/WRITE
+---------------------------------*/
+
 // Calls BUS's read function
 uint8_t CPU_6502::READ(uint16_t addr) { return NES_BUS->READ(addr); }
 /* Calls BUS's write function
 void CPU_6502::WRITE(uint16_t addr, uint8_t data) {
   NES_BUS->WRITE(addr, data);
 }*/
+
+/*---------------------------------
+ * MISC HELPER FUNCTIONS
+---------------------------------*/
+
+// Branch function, takes in an offset and a condition. Increments cycles once,
+// checks condition and sets new PC if true. Increments cycles again if page is
+// crossed. The offset/target_addr is calculated in the RELATIVE addr mode
+// function. Condition is usually the return value of a GET_FLAG call.
+void CPU_6502::BRANCH(uint16_t target_addr, bool condition) {
+
+  // Cycle penalty for every branch instruction
+  TOTAL_CPU_CYCLES++;
+
+  if (condition) {
+
+    // ANDing a value with 0xFF00
+    //  checks if the high byte changed. For exmaple 00FF -> 0100 ; (OOFF &
+    //  FF00)
+    //  != (0100 & FF00), so a page was crossed.
+    if ((PC & PAGE_MASK_FF00) !=
+        (target_addr & PAGE_MASK_FF00)) { // Check for page crossing
+
+      TOTAL_CPU_CYCLES++; // Another cycle penalty if page is crossed
+      PC = target_addr; // Set new PC, jumping to a different instruction within
+                        // -128 ~ 127 bytes in memory.
+    } else {
+      PC = target_addr; // Set new PC, jumping to a different instruction within
+                        // -128 ~ 127 bytes in memory.
+    }
+  }
+}
 
 void CPU_6502::CONNECT_BUS(BUS *bus) { NES_BUS = bus; }

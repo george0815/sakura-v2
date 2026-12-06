@@ -67,15 +67,17 @@ public:
   // given interrupt occurs. For example in the case of a IRQ it will generally
   // read a new PC from FFFE - FFFF, the execute from there.
 
-  uint16_t RESET_VECTOR = 0xFFFC;
-  uint16_t IRQ_VECTOR = 0xFFFE;
-  uint16_t NMI_VECTOR = 0xFFFA;
+  const uint16_t RESET_VECTOR = 0xFFFC;
+  const uint16_t IRQ_VECTOR = 0xFFFE;
+  const uint16_t NMI_VECTOR = 0xFFFA;
 
   /*-------------------------
-   * HELPER FUNCTIONS
+   * HELPER FUNCTIONS/VARIABLES
    ------------------------*/
 
-  void BRANCH();
+  // Branch helper function, takes in an offset and a condition. Sets PC if
+  // condition is true.
+  void BRANCH(uint16_t target_addr, bool condition);
 
   // Returns whether a given flag in the status register is set
   bool GET_FLAG(int flag);
@@ -101,6 +103,14 @@ public:
 
   // Lookup table, vector of INSTRUCTION
   array<INSTRUCTION, 256> LOOKUP_TABLE;
+
+  // Totol CPU cycles
+  uint64_t TOTAL_CPU_CYCLES = 0;
+
+  // Bitmask used for checking if a page is crossed. ANDing a value with it
+  // checks if the high byte changed. For exmaple 00FF -> 0100 ; (OOFF & FF00)
+  // != (0100 & FF00), so a page was crossed.
+  const uint16_t PAGE_MASK_FF00 = 0xFF00;
 
   /*-------------------------
    * READ/WRITE
