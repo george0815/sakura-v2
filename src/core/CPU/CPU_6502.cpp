@@ -2,7 +2,8 @@
 #include "BUS/BUS.h"
 #include <cstdint>
 
-void CPU_6502::NMI() { int test = 1 + 1; }
+// Classic fetch -> decode -> execute
+void CPU_6502::CLOCK() {}
 
 // Constructor, just sets up lookup table
 CPU_6502::CPU_6502() {
@@ -380,4 +381,13 @@ void CPU_6502::BRANCH(uint16_t target_addr, bool condition) {
   }
 }
 
+// Connects CPU to the BUS
 void CPU_6502::CONNECT_BUS(BUS *bus) { NES_BUS = bus; }
+
+/*---------------------------------
+ * INTERRUPT HANDLING
+---------------------------------*/
+
+void CPU_6502::RESET() {}
+void CPU_6502::NMI() {}
+void CPU_6502::IRQ() {}

@@ -22,7 +22,11 @@ class BUS;
 class CPU_6502 {
 
 public:
+  // Constructor
   CPU_6502();
+
+  // Clock function
+  void CLOCK();
 
   /*-------------------------
    * HARDWARE
@@ -60,7 +64,7 @@ public:
   };
 
   /*-------------------------
-   * INTERRUPT VECTORS
+   * INTERRUPT HANDLING
    ------------------------*/
 
   // The vectors are basically the location that the CPU_6502 jumps to when a
@@ -70,6 +74,10 @@ public:
   const uint16_t RESET_VECTOR = 0xFFFC;
   const uint16_t IRQ_VECTOR = 0xFFFE;
   const uint16_t NMI_VECTOR = 0xFFFA;
+
+  void NMI();   // Non-maskable interrupt
+  void IRQ();   // interrupt request
+  void RESET(); // Reset
 
   /*-------------------------
    * HELPER FUNCTIONS/VARIABLES
@@ -160,20 +168,6 @@ public:
   uint16_t RELATIVE();
 
   uint16_t INDIRECT();
-
-  /*-------------------------
-   * INTERRUPT HANDLERS
-   ------------------------*/
-
-  void NMI();
-
-  void IRQ() {
-
-  };
-
-  void RESET() {
-
-  };
 
   /*-------------------------
    * OPCODES
