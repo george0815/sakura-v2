@@ -14,15 +14,34 @@ void CPU_6502::ADC(uint16_t addr) {} // Add with carry
 void CPU_6502::AND(uint16_t addr) {} // Bitwise AND
 void CPU_6502::ASL(uint16_t addr) {} // Arithmetic shift left
 
-// Branching
-void CPU_6502::BCC(uint16_t addr) {} // Branch if carry clear
-void CPU_6502::BCS(uint16_t addr) {} // Branch if carry set
-void CPU_6502::BEQ(uint16_t addr) {} // Branch if equal
-void CPU_6502::BMI(uint16_t addr) {} // Branch if minus
-void CPU_6502::BNE(uint16_t addr) {} // Branch if not equal
-void CPU_6502::BPL(uint16_t addr) {} // Branch if plus
-void CPU_6502::BVC(uint16_t addr) {} // Branch if overflow clear
-void CPU_6502::BVS(uint16_t addr) {} // Branch if overflow set
+//==========================
+// BRANCH OPERATIONS - basically just calls the branch helper function
+//==========================
+
+void CPU_6502::BCC(uint16_t addr) {
+  BRANCH(addr, !STATUS_FLAG::CARRY);
+} // Branch if carry clear
+void CPU_6502::BCS(uint16_t addr) {
+  BRANCH(addr, STATUS_FLAG::CARRY);
+} // Branch if carry set
+void CPU_6502::BEQ(uint16_t addr) {
+  BRANCH(addr, STATUS_FLAG::ZERO);
+} // Branch if equal
+void CPU_6502::BMI(uint16_t addr) {
+  BRANCH(addr, STATUS_FLAG::NEG);
+} // Branch if minus
+void CPU_6502::BNE(uint16_t addr) {
+  BRANCH(addr, !STATUS_FLAG::ZERO);
+} // Branch if not equal
+void CPU_6502::BPL(uint16_t addr) {
+  BRANCH(addr, !STATUS_FLAG::NEG);
+} // Branch if plus
+void CPU_6502::BVC(uint16_t addr) {
+  BRANCH(addr, !STATUS_FLAG::OVERFLOW);
+} // Branch if overflow clear
+void CPU_6502::BVS(uint16_t addr) {
+  BRANCH(addr, STATUS_FLAG::OVERFLOW);
+} // Branch if overflow set
 
 void CPU_6502::BRK(uint16_t addr) {} // Break (software IRQ)
 
@@ -71,7 +90,7 @@ void CPU_6502::LSR(uint16_t addr) {} // Logical shift right
 
 // M - T
 
-void CPU_6502::NOP(uint16_t addr) {} // No operation
+void CPU_6502::NOP(uint16_t addr) { return; } // No operation
 
 void CPU_6502::ORA(uint16_t addr) {} // Bitwise OR
 

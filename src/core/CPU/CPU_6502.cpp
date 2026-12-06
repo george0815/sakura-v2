@@ -3,7 +3,13 @@
 #include <cstdint>
 
 // Classic fetch -> decode -> execute
-void CPU_6502::CLOCK() {}
+void CPU_6502::CLOCK() {
+
+  INSTRUCTION tmp_instruction = LOOKUP_TABLE[READ(PC++)];
+
+  uint16_t addr = (this->*tmp_instruction.ADDR_MODE)();
+  (this->*tmp_instruction.OPERATION)(addr);
+}
 
 // Constructor, just sets up lookup table
 CPU_6502::CPU_6502() {
