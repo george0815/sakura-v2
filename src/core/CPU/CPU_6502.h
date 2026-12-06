@@ -35,14 +35,14 @@ public:
    * REGISTERS
    ------------------------*/
 
-  uint8_t A = 0; // Accumulator
-  uint8_t X = 0; // Y Register
-  uint8_t Y = 0; // X Register
-  uint8_t SP =
-      0; // Stack Pointer, indexes into the stack at $0100 - $01FF (256 bytes)
-         // The NES uses a descending stack, which means that a value of FF for
-         // the stack pointer means that its empty, and that pushing something
-         // to the stack will decrease the SP to FE. Typically starts at 1FF
+  uint8_t A = 0x00;  // Accumulator
+  uint8_t X = 0x00;  // Y Register
+  uint8_t Y = 0x00;  // X Register
+  uint8_t SP = 0xFF; // Stack Pointer, indexes into the stack at $0100 - $01FF
+                     // (256 bytes) The NES uses a descending stack, which means
+                     // that a value of FF for the stack pointer means that its
+                     // empty, and that pushing something to the stack will
+                     // decrease the SP to FE. Typically starts at 1FF
   uint8_t STATUS_REGISTER = 0; // Status Register
   uint16_t PC = 0;             // 2 byte program counter
 
@@ -87,6 +87,14 @@ public:
 
   // Clears a given flag in the status register is set
   void CLEAR_FLAG(int flag);
+
+  // Pulls value from the top (or I guess bottom in the NES's case...) of the
+  // stack.
+  uint8_t PULL();
+
+  // Pushes value to the top (or I guess bottom in the NES's case...) of the
+  // stack.
+  void PUSH(uint8_t data);
 
   // Instruction struct, lookup table is an array where the index is the opcodde
   // (for ex $A9 for LDA with immediate addressing)

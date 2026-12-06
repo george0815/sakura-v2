@@ -288,6 +288,37 @@ CPU_6502::CPU_6502() {
 }
 
 /*---------------------------------
+ * STACK HELPER FUNCTIONS
+---------------------------------*/
+
+// PULL helper function, decrements SP and returns the value at the top/bottom
+// of the stack
+uint8_t CPU_6502::PULL() {
+
+  SP++; // Decrement SP (remember: descending stack so incrementing is
+        // decrementing) to get the last pushed value
+  uint16_t full_stack_addr =
+      (0x01 << 8) |
+      SP; // Construct full address, for example if the SP is FC: 0x01FC
+
+  return READ(full_stack_addr);
+}
+
+// PUSH helper function, decrements SP and returns the value at the top/bottom
+// of the stack
+void CPU_6502::PUSH(uint8_t data) {
+
+  uint16_t full_stack_addr =
+      (0x01 << 8) |
+      SP; // Construct full address, for example if the SP is FC: 0x01FC
+
+  // WRITE(full_stack_addr, data)
+
+  SP--; // Increment SP (remember: descending stack so deccrementing is
+        // incrementing)
+}
+
+/*---------------------------------
  * FLAG HELPER FUNCTIONS
 ---------------------------------*/
 
