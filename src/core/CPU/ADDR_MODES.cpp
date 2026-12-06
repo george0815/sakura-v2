@@ -32,7 +32,7 @@ uint16_t CPU_6502::INDIRECT_INDEXED_Y() { return PC; }
  * OTHER ADDRESSING MODES
 ---------------------------------*/
 
-uint16_t CPU_6502::IMPLICIT() { return PC; }
+uint16_t CPU_6502::IMPLIED() { return PC; }
 
 uint16_t CPU_6502::ACCUMULATOR() { return PC; }
 

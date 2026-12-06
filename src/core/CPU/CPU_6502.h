@@ -129,7 +129,7 @@ public:
 
   // NON-INDEXED
 
-  uint16_t IMPLICIT();
+  uint16_t IMPLIED();
 
   uint16_t ACCUMULATOR();
 
