@@ -10,7 +10,7 @@
 
 // A - C
 
-void CPU_6502::ADC(uint16_t addr) {} // Add CPU_6502::with carry
+void CPU_6502::ADC(uint16_t addr) {} // Add with carry
 void CPU_6502::AND(uint16_t addr) {} // Bitwise AND
 void CPU_6502::ASL(uint16_t addr) {} // Arithmetic shift left
 
@@ -28,18 +28,23 @@ void CPU_6502::BRK(uint16_t addr) {} // Break (software IRQ)
 
 void CPU_6502::BIT(uint16_t addr) {} // Bit test
 
-// Clear
-void CPU_6502::CLC(uint16_t addr) {} // Clear carry
-void CPU_6502::CLD(uint16_t addr) {} // Clear decimal
-void CPU_6502::CLI(uint16_t addr) {} // Clear interrupt disable
-void CPU_6502::CLV(uint16_t addr) {} // Clear overflow
+//==========================
+// CLEAR OPERATIONS - basically just calls the flag helper function
+//==========================
+
+// Clear carry
+void CPU_6502::CLC(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::CARRY); }
+// Clear decimal
+void CPU_6502::CLD(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::DECIMAL); }
+// Clear interrupt disable
+void CPU_6502::CLI(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::INT_DISABLE); }
+// Clear overflow
+void CPU_6502::CLV(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::OVERFLOW); }
 
 // Compare
 void CPU_6502::CMP(uint16_t addr) {} // Compare A
 void CPU_6502::CPX(uint16_t addr) {} // Compare X
 void CPU_6502::CPY(uint16_t addr) {} // Compare Y
-
-// d CPU_6502::- L
 
 // Decrement
 void CPU_6502::DEC(uint16_t addr) {} // Decrement memory
@@ -88,10 +93,16 @@ void CPU_6502::RTS(uint16_t addr) {} // Return from subroutine
 
 void CPU_6502::SBC(uint16_t addr) {} // Subtract with carry
 
-// Set
-void CPU_6502::SEC(uint16_t addr) {} // Set carry
-void CPU_6502::SED(uint16_t addr) {} // Set decimal
-void CPU_6502::SEI(uint16_t addr) {} // Set interrupt disable
+//==========================
+// SET OPERATIONS - basically just calls the flag helper function
+//==========================
+
+// Set carry
+void CPU_6502::SEC(uint16_t addr) { SET_FLAG(STATUS_FLAG::CARRY); }
+// Set decimal
+void CPU_6502::SED(uint16_t addr) { SET_FLAG(STATUS_FLAG::DECIMAL); }
+// Set interrupt disable
+void CPU_6502::SEI(uint16_t addr) { SET_FLAG(STATUS_FLAG::INT_DISABLE); }
 
 // Store
 void CPU_6502::STA(uint16_t addr) {
