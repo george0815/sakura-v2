@@ -183,8 +183,6 @@ CPU_6502::CPU_6502() {
   insert_inst(0xAC, 4, "LDY", &CPU_6502::ABSOLUTE, &CPU_6502::LDY);
   insert_inst(0xBC, 4, "LDY", &CPU_6502::ABSOLUTE_INDEXED_X, &CPU_6502::LDY);
 
-  // --- PAST HERE NOT DONE YET ---
-
   // LSR
   insert_inst(0x4A, 2, "LSR", &CPU_6502::ACCUMULATOR, &CPU_6502::LSR);
   insert_inst(0x46, 5, "LSR", &CPU_6502::ZERO_PAGE, &CPU_6502::LSR);
@@ -367,6 +365,7 @@ void CPU_6502::BRANCH(uint16_t target_addr, bool condition) {
 
   // Cycle penalty for every branch instruction
   TOTAL_CPU_CYCLES++;
+  REMAINING_CYCLES++;
 
   if (condition) {
 
@@ -377,7 +376,8 @@ void CPU_6502::BRANCH(uint16_t target_addr, bool condition) {
     if ((PC & PAGE_MASK_FF00) !=
         (target_addr & PAGE_MASK_FF00)) { // Check for page crossing
 
-      TOTAL_CPU_CYCLES++; // Another cycle penalty if page is crossed
+      REMAINING_CYCLES++; // Another cycle penalty if page is crossed
+      TOTAL_CPU_CYCLES++;
       PC = target_addr; // Set new PC, jumping to a different instruction within
                         // -128 ~ 127 bytes in memory.
     } else {
@@ -394,6 +394,34 @@ void CPU_6502::CONNECT_BUS(BUS *bus) { NES_BUS = bus; }
  * INTERRUPT HANDLING
 ---------------------------------*/
 
-void CPU_6502::RESET() {}
+// Reset helper function. Sets all registers to 0 (except for the stack pointer,
+// which gets set to 0xFF, an empty stack) and gets a new address by reading the
+// values at the reset vector ($FFFC and $FFFD)
+void CPU_6502::RESET() {
+
+  // Set Pragram counter to addresses receieved from reset vector. On reset a
+  // new address is formed from reading the value at $FFFC (lo byte) and the
+  // value of the next address ($FFFD), the hi byte
+  uint8_t new_pc_lo_byte = READ(RESET_VECTOR);
+  uint8_t new_pc_hi_byte = READ((RESET_VECTOR + 1));
+
+  // Set Pragram counter to addresses receieved from reset vector.
+  PC = (new_pc_hi_byte << 8) | new_pc_lo_byte;
+
+  // Reset registers
+  A = 0x00;
+  X = 0x00;
+  Y = 0x00;
+  SP = 0xFF;
+  STATUS_REGISTER = 0x00;
+
+  // Set cycles
+  REMAINING_CYCLES = 7;
+  TOTAL_CPU_CYCLES += 7;
+}
+
+// Non-maskable interrupt handler.
 void CPU_6502::NMI() {}
+
+// Normal interrupt request handler
 void CPU_6502::IRQ() {}

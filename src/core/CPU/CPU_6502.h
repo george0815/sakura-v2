@@ -25,7 +25,7 @@ public:
   // Constructor
   CPU_6502();
 
-  // Clock function
+  // Clock function, heart of the CPU.
   void CLOCK();
 
   /*-------------------------
@@ -109,7 +109,7 @@ public:
   struct INSTRUCTION {
 
     string MNEMONIC;
-    uint8_t CYLCES; // size in bytes
+    uint8_t CYLCES; // cycles that the instruction will take to complete
     uint16_t (
         CPU_6502::*ADDR_MODE)(); // addressing mode, pointer to a function that
                                  // takes in no params and returns uint16_t
@@ -120,8 +120,10 @@ public:
   // Lookup table, vector of INSTRUCTION
   array<INSTRUCTION, 256> LOOKUP_TABLE;
 
-  // Totol CPU cycles
+  // Totol CPU cycles, mainly for logging/debugging purposes
   uint64_t TOTAL_CPU_CYCLES = 0;
+  // Amount of cycles remaining for the instruction currently being executed
+  uint64_t REMAINING_CYCLES = 0;
 
   // Bitmask used for checking if a page is crossed. ANDing a value with it
   // checks if the high byte changed. For exmaple 00FF -> 0100 ; (OOFF & FF00)
