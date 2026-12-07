@@ -420,8 +420,66 @@ void CPU_6502::RESET() {
   TOTAL_CPU_CYCLES += 7;
 }
 
-// Non-maskable interrupt handler.
-void CPU_6502::NMI() {}
+// Non-maskable interrupt handler. First the current program counter is pushed
+// to the stack so that RTI can retrieve it later and resume. Then the proper
+// flags are set (B flag is pushed as 0 so that the IRQ handler can distinguish
+// between a BRK instruction and a normal IRQ, since B flag is pushed as 1 in a
+// BRK instruction.)
+void CPU_6502::NMI() {
 
-// Normal interrupt request handler
-void CPU_6502::IRQ() {}
+  // Push program counter to stack, 16 bits so 2 pushes
+  // hi byte first
+  PUSH((PC >> 8) | 0x00FF);
+  // then lo byte
+  PUSH(PC | 0x00FF);
+
+  // Set flags and push status register
+  CLEAR_FLAG(STATUS_FLAG::B_FLAG);
+  SET_FLAG(STATUS_FLAG::INT_DISABLE);
+  PUSH(STATUS_REGISTER);
+
+  // Set cycles
+  REMAINING_CYCLES = 7;
+  TOTAL_CPU_CYCLES += 7;
+
+  // Set Pragram counter to addresses receieved from reset vector. On reset a
+  // new address is formed from reading the value at $FFFC (lo byte) and the
+  // value of the next address ($FFFD), the hi byte
+  uint8_t new_pc_lo_byte = READ(NMI_VECTOR);
+  uint8_t new_pc_hi_byte = READ((NMI_VECTOR + 1));
+
+  // Set Pragram counter to addresses receieved from reset vector.
+  PC = (new_pc_hi_byte << 8) | new_pc_lo_byte;
+}
+
+// Normal interrupt request handler. Acts almost exactly the same as the NMI
+// handler except:
+// 1. Checks interrupt disable flag, and 2. Different vector
+void CPU_6502::IRQ() {
+
+  if (!GET_FLAG(STATUS_FLAG::INT_DISABLE)) {
+    // Push program counter to stack, 16 bits so 2 pushes
+    // hi byte first
+    PUSH((PC >> 8) | 0x00FF);
+    // then lo byte
+    PUSH(PC | 0x00FF);
+
+    // Set flags and push status register
+    CLEAR_FLAG(STATUS_FLAG::B_FLAG);
+    SET_FLAG(STATUS_FLAG::INT_DISABLE);
+    PUSH(STATUS_REGISTER);
+
+    // Set cycles
+    REMAINING_CYCLES = 7;
+    TOTAL_CPU_CYCLES += 7;
+
+    // Set Pragram counter to addresses receieved from reset vector. On reset a
+    // new address is formed from reading the value at $FFFC (lo byte) and the
+    // value of the next address ($FFFD), the hi byte
+    uint8_t new_pc_lo_byte = READ(NMI_VECTOR);
+    uint8_t new_pc_hi_byte = READ((NMI_VECTOR + 1));
+
+    // Set Pragram counter to addresses receieved from reset vector.
+    PC = (new_pc_hi_byte << 8) | new_pc_lo_byte;
+  }
+}
