@@ -45,7 +45,12 @@ uint16_t CPU_6502::ACCUMULATOR() { return 0x0; }
 // itself.
 uint16_t CPU_6502::IMMEDIATE() { return PC++; }
 
-uint16_t CPU_6502::ZERO_PAGE() { return PC; }
+// Fetches an address from the zero page (the first addressable page). The NES
+// addressable memory range is made up of 256 pages, each with 256 bytes. So the
+// hi byte can be considered the page, with the lo byte being the offset into
+// that page. With zero page addressing, only the offset/ lo byte is needed
+// (since we know that were addressing the zero page).
+uint16_t CPU_6502::ZERO_PAGE() { return READ(PC++); }
 
 uint16_t CPU_6502::ABSOLUTE() { return PC; }
 
