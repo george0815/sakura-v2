@@ -32,11 +32,18 @@ uint16_t CPU_6502::INDIRECT_INDEXED_Y() { return PC; }
  * OTHER ADDRESSING MODES
 ---------------------------------*/
 
-uint16_t CPU_6502::IMPLIED() { return PC; }
+// No address operand, operations that use implied/implicit addressing operate
+// without an operand, or simply set/clear a flag.
+uint16_t CPU_6502::IMPLIED() { return 0x0; }
 
-uint16_t CPU_6502::ACCUMULATOR() { return PC; }
+// Operates directly on the accumulator. Accumulator addressing is handled in
+// the functions for operations that can potentially be executed with this
+// addressing mode, so here just returning 0x0 is fine.
+uint16_t CPU_6502::ACCUMULATOR() { return 0x0; }
 
-uint16_t CPU_6502::IMMEDIATE() { return PC; }
+// Uses the byte fetch directly using the programming counter as the operand
+// itself.
+uint16_t CPU_6502::IMMEDIATE() { return PC++; }
 
 uint16_t CPU_6502::ZERO_PAGE() { return PC; }
 
