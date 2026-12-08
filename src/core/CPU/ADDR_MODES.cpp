@@ -20,9 +20,55 @@ uint16_t CPU_6502::ZERO_PAGE_INDEXED_X() { return PC; }
 
 uint16_t CPU_6502::ZERO_PAGE_INDEXED_Y() { return PC; }
 
-uint16_t CPU_6502::ABSOLUTE_INDEXED_X() { return PC; }
+// The same as absolute addressing, but the contents of the X register are added
+// to the constructed address. If a page is crossed, add an additional cycle.
+uint16_t CPU_6502::ABSOLUTE_INDEXED_X() {
 
-uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() { return PC; }
+  // Get lo byte
+  uint8_t lo_byte = READ(PC++);
+  // Get hi byte
+  uint8_t hi_byte = READ(PC++);
+
+  // Construct pre and post X register addtion addresses to check for page
+  // crossing
+  uint16_t new_addr_pre_addition = (hi_byte << 8) | lo_byte;
+  uint16_t new_addr_post_addition = new_addr_pre_addition + X;
+
+  if ((new_addr_pre_addition & PAGE_MASK_FF00) !=
+      (new_addr_post_addition &
+       PAGE_MASK_FF00)) { // Page crossed, cycle penalty
+
+    REMAINING_CYCLES++;
+  }
+
+  // return final address
+  return new_addr_post_addition;
+}
+
+// The same as absolute addressing, but the contents of the Y register are added
+// to the constructed address. If a page is crossed, add an additional cycle.
+uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
+
+  // Get lo byte
+  uint8_t lo_byte = READ(PC++);
+  // Get hi byte
+  uint8_t hi_byte = READ(PC++);
+
+  // Construct pre and post X register addtion addresses to check for page
+  // crossing
+  uint16_t new_addr_pre_addition = (hi_byte << 8) | lo_byte;
+  uint16_t new_addr_post_addition = new_addr_pre_addition + Y;
+
+  if ((new_addr_pre_addition & PAGE_MASK_FF00) !=
+      (new_addr_post_addition &
+       PAGE_MASK_FF00)) { // Page crossed, cycle penalty
+
+    REMAINING_CYCLES++;
+  }
+
+  // return final address
+  return new_addr_post_addition;
+}
 
 uint16_t CPU_6502::INDEXED_INDIRECT_X() { return PC; }
 
