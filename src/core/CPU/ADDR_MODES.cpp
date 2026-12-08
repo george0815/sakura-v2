@@ -16,9 +16,31 @@
  * INDEXED ADDRESSING MODES
 ---------------------------------*/
 
-uint16_t CPU_6502::ZERO_PAGE_INDEXED_X() { return PC; }
+// This addressing mode functions similarly to the normal zero page addressing
+// mode, but the contexts of the X register are added to the address, before
+// being mirrored 256 bytes.
+uint16_t CPU_6502::ZERO_PAGE_INDEXED_X() {
 
-uint16_t CPU_6502::ZERO_PAGE_INDEXED_Y() { return PC; }
+  // Get the initial offset into the zero page
+  uint8_t initial_offset = READ(PC++);
+  // Add the contents of the X register
+  uint16_t new_addr = initial_offset + X;
+  // Mirror every 256 bytes/get just the remainder
+  return (new_addr & 0x00FF);
+}
+
+// This addressing mode functions similarly to the normal zero page addressing
+// mode, but the contexts of the Y register are added to the address, before
+// being mirrored 256 bytes.
+uint16_t CPU_6502::ZERO_PAGE_INDEXED_Y() {
+
+  // Get the initial offset into the zero page
+  uint8_t initial_offset = READ(PC++);
+  // Add the contents of the X register
+  uint16_t new_addr = initial_offset + Y;
+  // Mirror every 256 bytes/get just the remainder
+  return (new_addr & 0x00FF);
+}
 
 // The same as absolute addressing, but the contents of the X register are added
 // to the constructed address. If a page is crossed, add an additional cycle.
