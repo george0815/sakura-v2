@@ -5,10 +5,22 @@
 // Classic fetch -> decode -> execute
 void CPU_6502::CLOCK() {
 
-  INSTRUCTION tmp_instruction = LOOKUP_TABLE[READ(PC++)];
+  // If previous instruction finished
+  if (REMAINING_CYCLES == 0) {
 
-  uint16_t addr = (this->*tmp_instruction.ADDR_MODE)();
-  (this->*tmp_instruction.OPERATION)(addr);
+    // Fetch instruction using program counter the lookup opcode in the lookup
+    // table
+    INSTRUCTION current_instruction = LOOKUP_TABLE[READ(PC++)];
+
+    // Set remaining cycles for instruction, also increment total cycles
+    REMAINING_CYCLES = current_instruction.CYLCES;
+    TOTAL_CPU_CYCLES += current_instruction.CYLCES;
+
+    uint16_t addr = (this->*current_instruction.ADDR_MODE)();
+    (this->*current_instruction.OPERATION)(addr);
+  }
+
+  REMAINING_CYCLES--;
 }
 
 // Constructor, just sets up lookup table

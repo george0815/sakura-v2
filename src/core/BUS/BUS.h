@@ -32,6 +32,9 @@ public:
   // PRG RAM (if used
   vector<uint8_t> *PRG_RAM;
 
+  // Total clock count, used for timing PPU/CPU
+  uint64_t TOTAL_CLOCK_COUNT = 0;
+
   // CHR RAM (if used)
   vector<uint8_t> *CHR_RAM;
 

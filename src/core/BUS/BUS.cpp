@@ -62,7 +62,11 @@ uint8_t BUS::READ(uint16_t addr) {
 void BUS::CLOCK() {
 
   // Clock PPU
+  PPU->CLOCK();
 
   // Clock CPU every 3 cycles (PPU runs 3 times faster than the CPU, so the CPU
   // clock function is only called 1/3rd of the time)
+  if (TOTAL_CLOCK_COUNT % 3 == 0) {
+    CPU->CLOCK();
+  }
 }

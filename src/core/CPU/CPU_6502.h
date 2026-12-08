@@ -57,8 +57,8 @@ public:
     INT_DISABLE = 1 << 2,
     DECIMAL = 1 << 3,
     B_FLAG = 1 << 4,
-    // The 6th bit has no effect, technically neither does the b flag but the
-    // 6th is literally always pushed as 1
+    // The 6th (or I guess 5th) bit has no effect, always pushed as 1, leaving
+    // it out in this implementation
     OVERFLOW = 1 << 6,
     NEG = 1 << 7
   };
