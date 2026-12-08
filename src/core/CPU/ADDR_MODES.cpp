@@ -50,9 +50,22 @@ uint16_t CPU_6502::IMMEDIATE() { return PC++; }
 // hi byte can be considered the page, with the lo byte being the offset into
 // that page. With zero page addressing, only the offset/ lo byte is needed
 // (since we know that were addressing the zero page).
-uint16_t CPU_6502::ZERO_PAGE() { return READ(PC++); }
+uint16_t CPU_6502::ZERO_PAGE() {
+  return READ(PC++);
+} // In this case the return will undergo zero-extension, so no need to cast
 
-uint16_t CPU_6502::ABSOLUTE() { return PC; }
+// Abosulte addressing constructs an address from the 2 bytes following the
+// opcode. Little endian so lo byte first, hi byte second.
+uint16_t CPU_6502::ABSOLUTE() {
+
+  // Get lo byte
+  uint8_t lo_byte = READ(PC++);
+  // Get hi byte
+  uint8_t hi_byte = READ(PC++);
+
+  // Construct address and return
+  return (hi_byte << 8) | lo_byte;
+}
 
 uint16_t CPU_6502::RELATIVE() { return PC; }
 
