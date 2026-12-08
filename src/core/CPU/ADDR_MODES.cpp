@@ -113,6 +113,13 @@ uint16_t CPU_6502::ABSOLUTE() {
   return (hi_byte << 8) | lo_byte;
 }
 
-uint16_t CPU_6502::RELATIVE() { return PC; }
+// Exclusive to branch instructions, the next byte retrieved using the program
+// counter is a signed offset that will be applied to the PC
+uint16_t CPU_6502::RELATIVE() {
+
+  int8_t offset = static_cast<int8_t>(READ(PC++)); // get value as signed int
+  // Apply to PC and return
+  return (PC + offset);
+}
 
 uint16_t CPU_6502::INDIRECT() { return PC; }

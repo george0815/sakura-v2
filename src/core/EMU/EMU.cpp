@@ -55,6 +55,7 @@ int EMU::START_ROM(string file_name, string &error_message) {
 
     // Right now the CPU isn't set up, so its just pollilng for escape key
     while (SDL_PollEvent(&sakura_event)) {
+
       if (sakura_event.type == SDL_EVENT_KEY_DOWN) {
         if (sakura_event.key.key == SDLK_ESCAPE) {
           emu_running = false;
