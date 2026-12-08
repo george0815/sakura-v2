@@ -92,8 +92,10 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
   return new_addr_post_addition;
 }
 
+// TODO: FINISH THIS
 uint16_t CPU_6502::INDEXED_INDIRECT_X() { return PC; }
 
+// TODO: FINISH THIS
 uint16_t CPU_6502::INDIRECT_INDEXED_Y() { return PC; }
 
 /*---------------------------------
@@ -144,4 +146,5 @@ uint16_t CPU_6502::RELATIVE() {
   return (PC + offset);
 }
 
+// TODO: FINISH THIS
 uint16_t CPU_6502::INDIRECT() { return PC; }
