@@ -92,8 +92,30 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
   return new_addr_post_addition;
 }
 
-// TODO: FINISH THIS
-uint16_t CPU_6502::INDEXED_INDIRECT_X() { return PC; }
+// First we get operand byte from the byte immediately following the opcode, we
+// then use that to index into that zero page and construct a new address. In
+// contrast to indirect indexed Y addressing, the contents of the X register are
+// added to the bytes used to retrieve the hi/lo bytes BEFORE reading, rather
+// than after the address is constructed.
+uint16_t CPU_6502::INDEXED_INDIRECT_X() {
+
+  // Get operand byte
+  uint8_t operand_byte = READ(PC++);
+
+  // Add contents of X reg to operand byte then mirror
+  uint8_t tmp = (operand_byte + X) & 0x00FF;
+  // Get lo byte
+  uint8_t lo_byte = READ(tmp);
+
+  // Same thing as above, but also add 1
+  tmp = (operand_byte + X + 1) & 0x00FF;
+  // Get lo byte
+  uint8_t hi_byte = READ(tmp);
+
+  // Construct and return final address
+  uint16_t final_addr = (hi_byte << 8) | lo_byte;
+  return final_addr;
+}
 
 // First we get operand byte from the byte immediately following the opcode, we
 // then use that to index into that zero page and construct a new address, where
