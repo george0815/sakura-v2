@@ -197,4 +197,21 @@ uint16_t CPU_6502::RELATIVE() {
 }
 
 // TODO: FINISH THIS
-uint16_t CPU_6502::INDIRECT() { return PC; }
+uint16_t CPU_6502::INDIRECT() {
+
+  // Construct pointer to actual address
+  uint8_t pointer_lo_byte = READ(PC++);
+  uint8_t pointer_hi_byte = READ(PC++);
+  uint16_t pointer_addr = (pointer_hi_byte << 8) | pointer_lo_byte;
+
+  // Get lo byte of actual address
+  uint8_t lo_byte = READ(pointer_addr);
+  // Get hi byte of actual address
+  uint8_t hi_byte = READ(pointer_addr + 1);
+
+  // Simulate page boundary bug (TODO: explain bug).
+
+  // Construct final address and return
+  uint16_t final_addr = (hi_byte << 8) | lo_byte;
+  return final_addr;
+}
