@@ -76,7 +76,7 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
   // Get hi byte
   uint8_t hi_byte = READ(PC++);
 
-  // Construct pre and post X register addtion addresses to check for page
+  // Construct pre and post Y register addtion addresses to check for page
   // crossing
   uint16_t new_addr_pre_addition = (hi_byte << 8) | lo_byte;
   uint16_t new_addr_post_addition = new_addr_pre_addition + Y;
@@ -95,8 +95,36 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
 // TODO: FINISH THIS
 uint16_t CPU_6502::INDEXED_INDIRECT_X() { return PC; }
 
-// TODO: FINISH THIS
-uint16_t CPU_6502::INDIRECT_INDEXED_Y() { return PC; }
+// First we get operand byte from the byte immediately following the opcode, we
+// then use that to index into that zero page and construct a new address, where
+// finally the contents of the Y register are added to it. Cycle penalty for
+// page crossing.
+uint16_t CPU_6502::INDIRECT_INDEXED_Y() {
+
+  // Get operand byte
+  uint8_t operand_byte = READ(PC++);
+
+  // Get lo byte
+  uint8_t lo_byte = READ(operand_byte);
+
+  // Get hi byte and mirror it every 256 bytes (zero page)
+  uint8_t hi_byte = (READ(operand_byte + 1) & 0x00FF);
+
+  // Construct pre and post Y register addtion addresses to check for page
+  // crossing
+  uint16_t new_addr_pre_addition = ((hi_byte << 8) | lo_byte);
+  uint16_t new_addr_post_addition = new_addr_pre_addition + Y;
+
+  if ((new_addr_pre_addition & PAGE_MASK_FF00) !=
+      (new_addr_post_addition &
+       PAGE_MASK_FF00)) { // Page crossed, cycle penalty
+
+    REMAINING_CYCLES++;
+  }
+
+  // return final address
+  return new_addr_post_addition;
+}
 
 /*---------------------------------
  * OTHER ADDRESSING MODES
