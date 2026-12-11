@@ -196,7 +196,9 @@ uint16_t CPU_6502::RELATIVE() {
   return (PC + offset);
 }
 
-// TODO: FINISH THIS
+// 2 bytes are read to form the address to the lo byte of the actual address
+// that will be used. This addressing mode is only used by JMP, thus the bug is
+// handled here rather than in the JMP function.
 uint16_t CPU_6502::INDIRECT() {
 
   // Construct pointer to actual address
@@ -204,14 +206,24 @@ uint16_t CPU_6502::INDIRECT() {
   uint8_t pointer_hi_byte = READ(PC++);
   uint16_t pointer_addr = (pointer_hi_byte << 8) | pointer_lo_byte;
 
-  // Get lo byte of actual address
+  // Get lo byte of actual address and declare final addr and hi byte vars
   uint8_t lo_byte = READ(pointer_addr);
-  // Get hi byte of actual address
-  uint8_t hi_byte = READ(pointer_addr + 1);
+  uint8_t hi_byte = 0x00;
+  uint16_t final_addr = 0x0000;
 
-  // Simulate page boundary bug (TODO: explain bug).
+  // If the lo byte of the pointer is at a page boundary (0xFF), then to read
+  // the hi byte of the actual address we need to cross a page boundary (for ex:
+  // if the pointer is 0x70FF, we would read the lo byte of the actual address
+  // using 0x70FF, then the hi byte using 0x7100 (0x70FF + 1)). However due to a
+  // hardware bug, the lo byte of the address used to retrieve the hi byte of
+  // the actual address wraps back to 0x00.
+  if (pointer_lo_byte == 0xFF) { // Detect page boundary
+    hi_byte = READ(pointer_addr & 0xFF00);
+  } else { // Proceed normally otherwise
+    // Construct final address and return
+    hi_byte = READ(pointer_addr + 1);
+  }
+  final_addr = (hi_byte << 8) | lo_byte;
 
-  // Construct final address and return
-  uint16_t final_addr = (hi_byte << 8) | lo_byte;
   return final_addr;
 }
