@@ -150,16 +150,65 @@ void CPU_6502::STY(uint16_t addr) {
   WRITE(addr, Y);
 } // Store Y register to a location in memory
 
-// Transfer
+//==========================
+// TRANSFER OPERATIONS - just copies values from registers to other registers
+//==========================
+
+// Transfer accumulator value to the X register and set flags
 void CPU_6502::TAX(uint16_t addr) {
-} // Transfer accumulator value to the X register
+  X = A;
+  if (X == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (X & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Transfer accumulator value to the Y register and set flags
 void CPU_6502::TAY(uint16_t addr) {
-} // Transfer accumulator value to the Y register
+
+  Y = A;
+  if (Y == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (Y & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Transfer stack pointer value to the X register and set flags
 void CPU_6502::TSX(uint16_t addr) {
-} // Transfer stack pointer value to the X register
+
+  X = SP;
+  if (X == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (X & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Transfer X register value to the accumulator and set flags
 void CPU_6502::TXA(uint16_t addr) {
-} // Transfer X register value to the accumulator
-void CPU_6502::TXS(uint16_t addr) {
-} // Transfer X register value to the stack pointer
+
+  A = X;
+  if (A == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if ((A & 0x80) != 0) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+
+// Transfer X register value to the stack pointer
+void CPU_6502::TXS(uint16_t addr) { SP = X; }
+
+// Transfer Y register value to the accumulator and set flags
 void CPU_6502::TYA(uint16_t addr) {
-} // Transfer Y register value to the accumulator
+
+  A = Y;
+  if (A == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (A & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
