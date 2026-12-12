@@ -55,6 +55,21 @@ uint8_t BUS::READ(uint16_t addr) {
   return data;
 }
 
+// Given an address, write data to the component that the addressable range
+// maps to. First the write function on the cart is called. If the
+// address does not fall into the cart's address range then it returns -1, and
+// data is written to another component.
+void BUS::WRITE(uint16_t addr, uint8_t data) {
+
+  // If address falls into the CART range
+  if (ROM_CART->CART_CPU_WRITE(addr, data) == 0) {
+  }
+  // CPU internal RAM
+  else if (addr >= 0x0000 & addr <= 0x1FFF) {
+    WRITE((addr & 0x07FF), data); // & 0x07FF mirrors addr every 2kb
+  }
+}
+
 //==========================
 // MISC FUNCTIONS
 //==========================
