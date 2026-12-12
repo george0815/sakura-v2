@@ -1,6 +1,7 @@
 #include "CPU_6502.h"
 #include "BUS/BUS.h"
 #include <cstdint>
+#include <iostream>
 
 // Classic fetch -> decode -> execute
 void CPU_6502::CLOCK() {
@@ -17,6 +18,10 @@ void CPU_6502::CLOCK() {
     TOTAL_CPU_CYCLES += current_instruction.CYLCES;
 
     uint16_t addr = (this->*current_instruction.ADDR_MODE)();
+
+    // For temp logging
+    std::cout << current_instruction.MNEMONIC << endl;
+
     (this->*current_instruction.OPERATION)(addr);
   }
 

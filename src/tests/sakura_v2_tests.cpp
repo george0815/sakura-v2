@@ -158,6 +158,7 @@ int main() {
   bus->CONNECT_CART(cartridge);
   cout << "\nROM LOADED" << endl;
   bus->CONNECT_CPU(test_cpu);
+  test_cpu->CONNECT_BUS(bus);
   cout << "CPU CONNECTED" << endl;
   bus->CONNECT_PPU(ppu);
   cout << "PPU CONNECTED\n" << endl;
@@ -171,5 +172,12 @@ int main() {
   //  addresssing.
   cout << "NESTEST STARTING INSTRUCTION CONFIRMED\n" << endl;
 
+  // Try clocking the BUS 100 times
+  bus->CPU->PC = 0xC000;
+  bus->CPU->SP = 0xFD;
+
+  for (int i = 0; i <= 100; i++) {
+    bus->CLOCK();
+  }
   return 0;
 }
