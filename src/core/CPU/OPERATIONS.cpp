@@ -94,10 +94,43 @@ void CPU_6502::JSR(uint16_t addr) {
   PC = addr;
 }
 
-// Loading
-void CPU_6502::LDA(uint16_t addr) {} // Loads memory value into the accumulator
-void CPU_6502::LDX(uint16_t addr) {} // Loads memory value into the X register
-void CPU_6502::LDY(uint16_t addr) {} // Loads memory value into the Y register
+//==========================
+// LOAD OPERATIONS - basically just loads registers with a value from memory
+//==========================
+
+// Loads memory value into the accumulator and sets flags
+void CPU_6502::LDA(uint16_t addr) {
+
+  A = READ(addr);
+  if (A == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (A & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Loads memory value into the X register and sets flags
+void CPU_6502::LDX(uint16_t addr) {
+
+  X = READ(addr);
+  if (X == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (X & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Loads memory value into the Y register and sets flags
+void CPU_6502::LDY(uint16_t addr) {
+
+  Y = READ(addr);
+  if (Y == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (Y & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
 
 void CPU_6502::LSR(uint16_t addr) {} // Logical shift right
 
