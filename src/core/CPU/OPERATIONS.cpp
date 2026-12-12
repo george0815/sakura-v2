@@ -248,10 +248,29 @@ void CPU_6502::NOP(uint16_t addr) { return; } // No operation
 void CPU_6502::ORA(uint16_t addr) {} // Bitwise OR
 
 // Stack operations
-void CPU_6502::PHA(uint16_t addr) {} // Push A to stack
-void CPU_6502::PHP(uint16_t addr) {} // Push processor status to stack
-void CPU_6502::PLA(uint16_t addr) {} // Pull A from stack
-void CPU_6502::PLP(uint16_t addr) {} // Pull processor status from stack
+
+// Push A to stack
+void CPU_6502::PHA(uint16_t addr) { PUSH(A); }
+// Sets B flag and pushes status to stack
+void CPU_6502::PHP(uint16_t addr) {
+
+  SET_FLAG(STATUS_FLAG::B_FLAG);
+  PUSH(STATUS_REGISTER);
+}
+// Pull A from the stack and set flags
+void CPU_6502::PLA(uint16_t addr) {
+
+  A = PULL();
+  if (A == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (A & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+
+// Pull processor status from stack
+void CPU_6502::PLP(uint16_t addr) { STATUS_REGISTER = PULL(); }
 
 // Q - Z
 
