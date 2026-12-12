@@ -1,4 +1,5 @@
 #include "CPU_6502.h"
+#include <cstdint>
 
 // This file contains all the operations such as LDA, INX, CLC, etc
 // Each operation takes in an addr (usually recieved from the addr mode function
@@ -67,17 +68,82 @@ void CPU_6502::CMP(uint16_t addr) {} // Compare A
 void CPU_6502::CPX(uint16_t addr) {} // Compare X
 void CPU_6502::CPY(uint16_t addr) {} // Compare Y
 
-// Decrement
-void CPU_6502::DEC(uint16_t addr) {} // Decrement memory
-void CPU_6502::DEX(uint16_t addr) {} // Decrement X
-void CPU_6502::DEY(uint16_t addr) {} // Decrement Y
+//==========================
+// DECREMENT OPERATIONS - increments registers/values in memory and sets flags
+//==========================
+
+// Decrement memory and set flags
+void CPU_6502::DEC(uint16_t addr) {
+
+  uint8_t value = (READ(addr) - 1) & 0x00FF;
+  WRITE(addr, value);
+  if (value == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (value & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Decrement X register and set flags
+void CPU_6502::DEX(uint16_t addr) {
+
+  X--;
+  if (X == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (X & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Decrement Y register and set flags
+void CPU_6502::DEY(uint16_t addr) {
+
+  Y--;
+  if (Y == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (Y & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
 
 void CPU_6502::EOR(uint16_t addr) {} // Bitware exclusive OR
 
-// Increment
-void CPU_6502::INC(uint16_t addr) {} // Increment memory
-void CPU_6502::INX(uint16_t addr) {} // Increment X
-void CPU_6502::INY(uint16_t addr) {} // Increment Y
+//==========================
+// INCREMENT OPERATIONS - increments registers/values in memory and sets flags
+//==========================
+
+// Increment memory and set flags
+void CPU_6502::INC(uint16_t addr) {
+  uint8_t value = (READ(addr) + 1) & 0x00FF;
+  WRITE(addr, value);
+  if (value == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (value & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Increment X register and set flags
+void CPU_6502::INX(uint16_t addr) {
+  X++;
+  if (X == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (X & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Increment Y register and set flags
+void CPU_6502::INY(uint16_t addr) {
+  Y++;
+  if (Y == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (Y & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
 
 //==========================
 // JUMP OPERATIONS - basically just sets the PC to a different address in memory
