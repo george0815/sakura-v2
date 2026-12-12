@@ -79,9 +79,20 @@ void CPU_6502::INC(uint16_t addr) {} // Increment memory
 void CPU_6502::INX(uint16_t addr) {} // Increment X
 void CPU_6502::INY(uint16_t addr) {} // Increment Y
 
-// Jumping
-void CPU_6502::JMP(uint16_t addr) {} // Jump
-void CPU_6502::JSR(uint16_t addr) {} // Jump to subroutine
+//==========================
+// JUMP OPERATIONS - basically just sets the PC to a different address in memory
+//==========================
+void CPU_6502::JMP(uint16_t addr) { PC = addr; } // Jump
+// Jump to subroutine, push the PC to the stack then set the PC
+void CPU_6502::JSR(uint16_t addr) {
+
+  // Push hi byte first
+  PUSH((PC & 0xFF00) >> 8);
+  // then lo byte
+  PUSH(PC & 0x00FF);
+
+  PC = addr;
+}
 
 // Loading
 void CPU_6502::LDA(uint16_t addr) {} // Loads memory value into the accumulator
@@ -126,7 +137,7 @@ void CPU_6502::SED(uint16_t addr) { SET_FLAG(STATUS_FLAG::DECIMAL); }
 void CPU_6502::SEI(uint16_t addr) { SET_FLAG(STATUS_FLAG::INT_DISABLE); }
 
 //==========================
-// STORE OPERATIONS - basically just calls the flag helper function
+// STORE OPERATIONS - basically just writes registers to locations in memory
 //==========================
 
 void CPU_6502::STA(uint16_t addr) {
