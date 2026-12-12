@@ -11,7 +11,9 @@
 // A - C
 
 void CPU_6502::ADC(uint16_t addr) {} // Add with carry
-void CPU_6502::AND(uint16_t addr) {} // Bitwise AND
+
+// Bitwise AND, also set flags
+void CPU_6502::AND(uint16_t addr) {}
 void CPU_6502::ASL(uint16_t addr) {} // Arithmetic shift left
 
 //==========================
@@ -123,11 +125,19 @@ void CPU_6502::SED(uint16_t addr) { SET_FLAG(STATUS_FLAG::DECIMAL); }
 // Set interrupt disable
 void CPU_6502::SEI(uint16_t addr) { SET_FLAG(STATUS_FLAG::INT_DISABLE); }
 
-// Store
+//==========================
+// STORE OPERATIONS - basically just calls the flag helper function
+//==========================
+
 void CPU_6502::STA(uint16_t addr) {
+  WRITE(addr, A);
 } // Store accumulator to a location in memory
-void CPU_6502::STX(uint16_t addr) {} // Store X register to a location in memory
-void CPU_6502::STY(uint16_t addr) {} // Store Y register to a location in memory
+void CPU_6502::STX(uint16_t addr) {
+  WRITE(addr, X);
+} // Store X register to a location in memory
+void CPU_6502::STY(uint16_t addr) {
+  WRITE(addr, Y);
+} // Store Y register to a location in memory
 
 // Transfer
 void CPU_6502::TAX(uint16_t addr) {

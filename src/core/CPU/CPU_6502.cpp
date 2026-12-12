@@ -360,10 +360,10 @@ void CPU_6502::CLEAR_FLAG(int flag) { (STATUS_REGISTER &= ~flag); }
 
 // Calls BUS's read function
 uint8_t CPU_6502::READ(uint16_t addr) { return NES_BUS->READ(addr); }
-/* Calls BUS's write function
+// Calls BUS's write function
 void CPU_6502::WRITE(uint16_t addr, uint8_t data) {
   NES_BUS->WRITE(addr, data);
-}*/
+}
 
 /*---------------------------------
  * MISC HELPER FUNCTIONS

@@ -135,7 +135,7 @@ public:
    ------------------------*/
 
   uint8_t READ(uint16_t addr);
-  // void WRITE(uint16_t addr, uint8_t data);
+  void WRITE(uint16_t addr, uint8_t data);
 
   /*-------------------------
    * ADDRESSING MODES
