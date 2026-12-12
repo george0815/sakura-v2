@@ -52,6 +52,10 @@ uint8_t BUS::READ(uint16_t addr) {
   // If address falls into the CART range
   if (ROM_CART->CART_CPU_READ(addr, data) == 0) {
   }
+  // CPU internal RAM
+  else if (addr >= 0x0000 & addr <= 0x1FFF) {
+    data = CPU_RAM[addr & 0x07FF]; // & 0x07FF mirrors addr every 2kb
+  }
   return data;
 }
 
@@ -66,7 +70,7 @@ void BUS::WRITE(uint16_t addr, uint8_t data) {
   }
   // CPU internal RAM
   else if (addr >= 0x0000 & addr <= 0x1FFF) {
-    WRITE((addr & 0x07FF), data); // & 0x07FF mirrors addr every 2kb
+    CPU_RAM[addr & 0x07FF] = data; // & 0x07FF mirrors addr every 2kb
   }
 }
 

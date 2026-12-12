@@ -63,10 +63,51 @@ void CPU_6502::CLI(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::INT_DISABLE); }
 // Clear overflow
 void CPU_6502::CLV(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::OVERFLOW); }
 
-// Compare
-void CPU_6502::CMP(uint16_t addr) {} // Compare A
-void CPU_6502::CPX(uint16_t addr) {} // Compare X
-void CPU_6502::CPY(uint16_t addr) {} // Compare Y
+// Compare A register to a value in memory and set flags, no register values are
+// changed
+void CPU_6502::CMP(uint16_t addr) {
+
+  uint8_t val = READ(addr);
+
+  if (A >= val) {
+    SET_FLAG(STATUS_FLAG::CARRY);
+  }
+  if (A == val) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if ((A - val) & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Compare X register to a value in memory
+void CPU_6502::CPX(uint16_t addr) {
+
+  uint8_t val = READ(addr);
+  if (X >= val) {
+    SET_FLAG(STATUS_FLAG::CARRY);
+  }
+  if (X == val) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if ((X - val) & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
+// Compare Y register to a value in memory
+void CPU_6502::CPY(uint16_t addr) {
+
+  uint8_t val = READ(addr);
+
+  if (Y >= val) {
+    SET_FLAG(STATUS_FLAG::CARRY);
+  }
+  if (Y == val) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if ((Y - val) & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
 
 //==========================
 // DECREMENT OPERATIONS - increments registers/values in memory and sets flags
