@@ -343,9 +343,29 @@ void CPU_6502::PLP(uint16_t addr) { STATUS_REGISTER = PULL(); }
 void CPU_6502::ROL(uint16_t addr) {} // Rotate left
 void CPU_6502::ROR(uint16_t addr) {} // Rotate right
 
-// Return
-void CPU_6502::RTI(uint16_t addr) {} // Return from interrupt
-void CPU_6502::RTS(uint16_t addr) {} // Return from subroutine
+//==========================
+// RETURN OPERATIONS - pull the PC from the stack
+//==========================
+
+// Return from interrupt, pulls the status register, then the PC (lo byte first)
+// from the stack
+void CPU_6502::RTI(uint16_t addr) {
+
+  STATUS_REGISTER = PULL();
+  uint8_t lo_byte = PULL();
+  uint8_t hi_byte = PULL();
+  PC = (hi_byte << 8) | lo_byte;
+}
+
+// Return from subroutine, pulls the program counter from the stack then
+// increments the PC.
+void CPU_6502::RTS(uint16_t addr) {
+
+  uint8_t lo_byte = PULL();
+  uint8_t hi_byte = PULL();
+  PC = (hi_byte << 8) | lo_byte;
+  PC++;
+}
 
 void CPU_6502::SBC(uint16_t addr) {} // Subtract with carry
 
