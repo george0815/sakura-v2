@@ -11,7 +11,8 @@ void CPU_6502::CLOCK() {
 
     // Fetch instruction using program counter the lookup opcode in the lookup
     // table
-    INSTRUCTION current_instruction = LOOKUP_TABLE[READ(PC++)];
+    CURRENT_OPERATION = READ(PC++);
+    INSTRUCTION current_instruction = LOOKUP_TABLE[CURRENT_OPERATION];
 
     // Set remaining cycles for instruction, also increment total cycles
     REMAINING_CYCLES = current_instruction.CYLCES;
@@ -347,17 +348,23 @@ void CPU_6502::PUSH(uint8_t data) {
 // Returns whether a flag in the status register (P) is set or clear
 bool CPU_6502::GET_FLAG(int flag) { return (STATUS_REGISTER & flag); }
 
-// Sets flag in the status register, ORs the status register with 1 left shifted
-// by the bit of the flag to be set. For example, for setting interrupt disable
-// (bit 2, or "the 3rd bit"), 1 << 2 is 0000 0100, 1111 1010 | 0000 0100 = 1111
-// 1110
-void CPU_6502::SET_FLAG(int flag) { (STATUS_REGISTER |= flag); }
+// Sets or clears flag in the status register. If true, ORs the status register
+// with 1 left shifted by the bit of the flag to be set. For example, for
+// setting interrupt disable (bit 2, or "the 3rd bit"), 1 << 2 is 0000 0100,
+// 1111 1010 | 0000 0100 = 1111 1110.
 
-// Clears flag in the status register, ANDs the status register with the inverse
+// If false, ANDs the status register with the inverse
 // of 1 left shifted by the bit of the flag to be set. For example, for clearing
 // interrupt disable (bit 2, or "the 3rd bit"), 1 << 2 is 0000 0100, that
 // inverted is 1111 1011, and 1111 1110 & 1111 1011 = 1111 1010
-void CPU_6502::CLEAR_FLAG(int flag) { (STATUS_REGISTER &= ~flag); }
+void CPU_6502::SET_FLAG(int flag, bool condition) {
+
+  if (condition) {
+    STATUS_REGISTER |= flag;
+  } else {
+    STATUS_REGISTER &= ~flag;
+  }
+}
 
 /*---------------------------------
  * READ/WRITE
@@ -451,8 +458,8 @@ void CPU_6502::NMI() {
   PUSH(PC | 0x00FF);
 
   // Set flags and push status register
-  CLEAR_FLAG(STATUS_FLAG::B_FLAG);
-  SET_FLAG(STATUS_FLAG::INT_DISABLE);
+  SET_FLAG(STATUS_FLAG::B_FLAG, false);
+  SET_FLAG(STATUS_FLAG::INT_DISABLE, true);
   PUSH(STATUS_REGISTER);
 
   // Set cycles
@@ -482,8 +489,8 @@ void CPU_6502::IRQ() {
     PUSH(PC | 0x00FF);
 
     // Set flags and push status register
-    CLEAR_FLAG(STATUS_FLAG::B_FLAG);
-    SET_FLAG(STATUS_FLAG::INT_DISABLE);
+    SET_FLAG(STATUS_FLAG::B_FLAG, false);
+    SET_FLAG(STATUS_FLAG::INT_DISABLE, true);
     PUSH(STATUS_REGISTER);
 
     // Set cycles

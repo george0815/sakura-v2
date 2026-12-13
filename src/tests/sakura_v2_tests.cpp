@@ -88,7 +88,7 @@ int main() {
 
   // For running the test without CMake
   cout << "\nSET INT DISABLE...";
-  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE);
+  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
   cout << "\nINT DISABLE: " +
               to_string(test_cpu->GET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE));
 
@@ -97,7 +97,7 @@ int main() {
 
   // For running the test without CMake
   cout << "\nCLEAR INT DISABLE...";
-  test_cpu->CLEAR_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE);
+  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, false);
   cout << "\nINT DISABLE: " +
               to_string(test_cpu->GET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE))
        << endl;
@@ -109,7 +109,7 @@ int main() {
 
   // For running the test without CMake
   cout << "\nSET CARRY...";
-  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE);
+  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
   cout << "\nCARRY: " +
               to_string(test_cpu->GET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE));
 
@@ -118,7 +118,7 @@ int main() {
 
   // For running the test without CMake
   cout << "\nCLEAR CARRY...";
-  test_cpu->CLEAR_FLAG(CPU_6502::STATUS_FLAG::CARRY);
+  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::CARRY, false);
   cout << "\nCARRY: " +
               to_string(test_cpu->GET_FLAG(CPU_6502::STATUS_FLAG::CARRY))
        << endl;
@@ -130,7 +130,7 @@ int main() {
 
   // For running the test without CMake
   cout << "\nSET OVERFLOW...";
-  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::OVERFLOW);
+  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::OVERFLOW, true);
   cout << "\nOVERFLOW: " +
               to_string(test_cpu->GET_FLAG(CPU_6502::STATUS_FLAG::OVERFLOW));
 
@@ -139,7 +139,7 @@ int main() {
 
   // For running the test without CMake
   cout << "\nCLEAR OVERFLOW...";
-  test_cpu->CLEAR_FLAG(CPU_6502::STATUS_FLAG::OVERFLOW);
+  test_cpu->SET_FLAG(CPU_6502::STATUS_FLAG::OVERFLOW, false);
   cout << "\nOVERFLOW: " +
               to_string(test_cpu->GET_FLAG(CPU_6502::STATUS_FLAG::OVERFLOW))
        << endl;

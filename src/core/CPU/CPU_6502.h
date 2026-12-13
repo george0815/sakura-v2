@@ -90,11 +90,8 @@ public:
   // Returns whether a given flag in the status register is set
   bool GET_FLAG(int flag);
 
-  // Sets a given flag in the status register is set
-  void SET_FLAG(int flag);
-
-  // Clears a given flag in the status register is set
-  void CLEAR_FLAG(int flag);
+  // Sets or clears a given flag in the status register
+  void SET_FLAG(int flag, bool condition);
 
   // Pulls value from the top (or I guess bottom in the NES's case...) of the
   // stack.
@@ -116,6 +113,9 @@ public:
     void (CPU_6502::*OPERATION)(
         uint16_t addr); // Operation, pointer to function taking uint16_t
   };
+
+  // Holds the current opeation being executed
+  uint8_t CURRENT_OPERATION;
 
   // Lookup table, vector of INSTRUCTION
   array<INSTRUCTION, 256> LOOKUP_TABLE;

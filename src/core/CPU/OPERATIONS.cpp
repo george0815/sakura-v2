@@ -1,6 +1,5 @@
 #include "CPU_6502.h"
 #include <cstdint>
-#include <ratio>
 
 // This file contains all the operations such as LDA, INX, CLC, etc
 // Each operation takes in an addr (usually recieved from the addr mode function
@@ -18,12 +17,9 @@ void CPU_6502::ADC(uint16_t addr) {} // Add with carry
 void CPU_6502::AND(uint16_t addr) {
 
   A &= READ(addr);
-  if (A == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (A & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+
+  SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
 void CPU_6502::ASL(uint16_t addr) {} // Arithmetic shift left
 
@@ -68,12 +64,12 @@ void CPU_6502::BRK(uint16_t addr) {
   PUSH(PC & 0x00FF);
 
   // Set flags
-  SET_FLAG(STATUS_FLAG::INT_DISABLE);
-  SET_FLAG(STATUS_FLAG::B_FLAG);
+  SET_FLAG(STATUS_FLAG::INT_DISABLE, true);
+  SET_FLAG(STATUS_FLAG::B_FLAG, true);
 
   // Push status and clear b flag
   PUSH(STATUS_REGISTER);
-  CLEAR_FLAG(STATUS_FLAG::B_FLAG);
+  SET_FLAG(STATUS_FLAG::B_FLAG, false);
 
   // Set PC
   PC = IRQ_VECTOR;
@@ -84,15 +80,10 @@ void CPU_6502::BRK(uint16_t addr) {
 void CPU_6502::BIT(uint16_t addr) {
 
   uint8_t temp = A & READ(addr);
-  if (temp == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (temp == 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
-  if (temp == 0x40) {
-    SET_FLAG(STATUS_FLAG::OVERFLOW);
-  }
+
+  SET_FLAG(STATUS_FLAG::ZERO, (temp == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (temp & 0x80));
+  SET_FLAG(STATUS_FLAG::OVERFLOW, (temp & 0x40));
 }
 
 //==========================
@@ -100,58 +91,38 @@ void CPU_6502::BIT(uint16_t addr) {
 //==========================
 
 // Clear carry
-void CPU_6502::CLC(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::CARRY); }
+void CPU_6502::CLC(uint16_t addr) { SET_FLAG(STATUS_FLAG::CARRY, false); }
 // Clear decimal
-void CPU_6502::CLD(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::DECIMAL); }
+void CPU_6502::CLD(uint16_t addr) { SET_FLAG(STATUS_FLAG::DECIMAL, false); }
 // Clear interrupt disable
-void CPU_6502::CLI(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::INT_DISABLE); }
+void CPU_6502::CLI(uint16_t addr) { SET_FLAG(STATUS_FLAG::INT_DISABLE, false); }
 // Clear overflow
-void CPU_6502::CLV(uint16_t addr) { CLEAR_FLAG(STATUS_FLAG::OVERFLOW); }
+void CPU_6502::CLV(uint16_t addr) { SET_FLAG(STATUS_FLAG::OVERFLOW, false); }
 
 // Compare A register to a value in memory and set flags, no register values are
 // changed
 void CPU_6502::CMP(uint16_t addr) {
 
   uint8_t val = READ(addr);
-
-  if (A >= val) {
-    SET_FLAG(STATUS_FLAG::CARRY);
-  }
-  if (A == val) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if ((A - val) & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (A == val));
+  SET_FLAG(STATUS_FLAG::CARRY, (A >= val));
+  SET_FLAG(STATUS_FLAG::NEG, ((A - val) & 0x80));
 }
 // Compare X register to a value in memory
 void CPU_6502::CPX(uint16_t addr) {
 
   uint8_t val = READ(addr);
-  if (X >= val) {
-    SET_FLAG(STATUS_FLAG::CARRY);
-  }
-  if (X == val) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if ((X - val) & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (X == val));
+  SET_FLAG(STATUS_FLAG::CARRY, (X >= val));
+  SET_FLAG(STATUS_FLAG::NEG, ((X - val) & 0x80));
 }
 // Compare Y register to a value in memory
 void CPU_6502::CPY(uint16_t addr) {
 
   uint8_t val = READ(addr);
-
-  if (Y >= val) {
-    SET_FLAG(STATUS_FLAG::CARRY);
-  }
-  if (Y == val) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if ((Y - val) & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (Y == val));
+  SET_FLAG(STATUS_FLAG::CARRY, (Y >= val));
+  SET_FLAG(STATUS_FLAG::NEG, ((Y - val) & 0x80));
 }
 
 //==========================
@@ -163,46 +134,30 @@ void CPU_6502::DEC(uint16_t addr) {
 
   uint8_t value = (READ(addr) - 1) & 0x00FF;
   WRITE(addr, value);
-  if (value == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (value & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (value == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (value & 0x80));
 }
 // Decrement X register and set flags
 void CPU_6502::DEX(uint16_t addr) {
 
   X--;
-  if (X == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (X & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (X == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (X & 0x80));
 }
 // Decrement Y register and set flags
 void CPU_6502::DEY(uint16_t addr) {
 
   Y--;
-  if (Y == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (Y & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (Y == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (Y & 0x80));
 }
 
 // Bitwise exclusive OR and set flags
 void CPU_6502::EOR(uint16_t addr) {
 
   A ^= READ(addr);
-  if (A == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (A & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
 
 //==========================
@@ -213,32 +168,20 @@ void CPU_6502::EOR(uint16_t addr) {
 void CPU_6502::INC(uint16_t addr) {
   uint8_t value = (READ(addr) + 1) & 0x00FF;
   WRITE(addr, value);
-  if (value == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (value & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (value == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (value & 0x80));
 }
 // Increment X register and set flags
 void CPU_6502::INX(uint16_t addr) {
   X++;
-  if (X == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (X & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (X == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (X & 0x80));
 }
 // Increment Y register and set flags
 void CPU_6502::INY(uint16_t addr) {
   Y++;
-  if (Y == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (Y & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (Y == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (Y & 0x80));
 }
 
 //==========================
@@ -264,37 +207,55 @@ void CPU_6502::JSR(uint16_t addr) {
 void CPU_6502::LDA(uint16_t addr) {
 
   A = READ(addr);
-  if (A == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (A & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
 // Loads memory value into the X register and sets flags
 void CPU_6502::LDX(uint16_t addr) {
 
   X = READ(addr);
-  if (X == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (X & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (X == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (X & 0x80));
 }
 // Loads memory value into the Y register and sets flags
 void CPU_6502::LDY(uint16_t addr) {
 
   Y = READ(addr);
-  if (Y == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (Y & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (Y == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (Y & 0x80));
 }
 
-void CPU_6502::LSR(uint16_t addr) {} // Logical shift right
+// Logical shift right, one of the only 4 operations to use the accumulator
+// addressing mode, so we check for that.
+void CPU_6502::LSR(uint16_t addr) {
+
+  // If accumulator addr mode
+  if (CURRENT_OPERATION == 0x4A) {
+
+    // Set carry flag to bit 0 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (A & 0x01));
+
+    A >>= 1;
+
+    SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+
+  }
+
+  else {
+
+    uint8_t val = READ(addr);
+    // Set carry flag to bit 0 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (val & 0x01));
+
+    val >>= 1;
+
+    SET_FLAG(STATUS_FLAG::ZERO, (val == 0x00));
+
+    WRITE(addr, val);
+  }
+  // Clear negative flag since bit 7 will always be 0 after the right shift
+  SET_FLAG(STATUS_FLAG::NEG, false);
+}
 
 // M - T
 
@@ -304,12 +265,8 @@ void CPU_6502::NOP(uint16_t addr) { return; } // No operation
 void CPU_6502::ORA(uint16_t addr) {
 
   A |= READ(addr);
-  if (A == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (A & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
 
 // Stack operations
@@ -319,19 +276,15 @@ void CPU_6502::PHA(uint16_t addr) { PUSH(A); }
 // Sets B flag and pushes status to stack
 void CPU_6502::PHP(uint16_t addr) {
 
-  SET_FLAG(STATUS_FLAG::B_FLAG);
+  SET_FLAG(STATUS_FLAG::B_FLAG, true);
   PUSH(STATUS_REGISTER);
 }
 // Pull A from the stack and set flags
 void CPU_6502::PLA(uint16_t addr) {
 
   A = PULL();
-  if (A == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (A & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
 
 // Pull processor status from stack
@@ -374,11 +327,11 @@ void CPU_6502::SBC(uint16_t addr) {} // Subtract with carry
 //==========================
 
 // Set carry
-void CPU_6502::SEC(uint16_t addr) { SET_FLAG(STATUS_FLAG::CARRY); }
+void CPU_6502::SEC(uint16_t addr) { SET_FLAG(STATUS_FLAG::CARRY, true); }
 // Set decimal
-void CPU_6502::SED(uint16_t addr) { SET_FLAG(STATUS_FLAG::DECIMAL); }
+void CPU_6502::SED(uint16_t addr) { SET_FLAG(STATUS_FLAG::DECIMAL, true); }
 // Set interrupt disable
-void CPU_6502::SEI(uint16_t addr) { SET_FLAG(STATUS_FLAG::INT_DISABLE); }
+void CPU_6502::SEI(uint16_t addr) { SET_FLAG(STATUS_FLAG::INT_DISABLE, true); }
 
 //==========================
 // STORE OPERATIONS - basically just writes registers to locations in memory
@@ -401,45 +354,29 @@ void CPU_6502::STY(uint16_t addr) {
 // Transfer accumulator value to the X register and set flags
 void CPU_6502::TAX(uint16_t addr) {
   X = A;
-  if (X == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (X & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (X == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (X & 0x80));
 }
 // Transfer accumulator value to the Y register and set flags
 void CPU_6502::TAY(uint16_t addr) {
 
   Y = A;
-  if (Y == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (Y & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (Y == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (Y & 0x80));
 }
 // Transfer stack pointer value to the X register and set flags
 void CPU_6502::TSX(uint16_t addr) {
 
   X = SP;
-  if (X == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (X & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (X == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (X & 0x80));
 }
 // Transfer X register value to the accumulator and set flags
 void CPU_6502::TXA(uint16_t addr) {
 
   A = X;
-  if (A == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if ((A & 0x80) != 0) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
 
 // Transfer X register value to the stack pointer
@@ -449,10 +386,6 @@ void CPU_6502::TXS(uint16_t addr) { SP = X; }
 void CPU_6502::TYA(uint16_t addr) {
 
   A = Y;
-  if (A == 0x00) {
-    SET_FLAG(STATUS_FLAG::ZERO);
-  }
-  if (A & 0x80) {
-    SET_FLAG(STATUS_FLAG::NEG);
-  }
+  SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+  SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
