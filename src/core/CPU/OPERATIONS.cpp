@@ -1,5 +1,6 @@
 #include "CPU_6502.h"
 #include <cstdint>
+#include <ratio>
 
 // This file contains all the operations such as LDA, INX, CLC, etc
 // Each operation takes in an addr (usually recieved from the addr mode function
@@ -55,9 +56,44 @@ void CPU_6502::BVS(uint16_t addr) {
   BRANCH(addr, STATUS_FLAG::OVERFLOW);
 } // Branch if overflow set
 
-void CPU_6502::BRK(uint16_t addr) {} // Break (software IRQ)
+// Break (software IRQ), only way for the program to trigger an interrupt.
+// Pushes program counter to stack, then sets interrupt disable and B flags to 1
+// before also pushing the status register to stack. Finally the program counter
+// is set to the IRQ vector.
+void CPU_6502::BRK(uint16_t addr) {
 
-void CPU_6502::BIT(uint16_t addr) {} // Bit test
+  // Push hi byte first
+  PUSH((PC & 0xFF00) >> 8);
+  // Then lo byte
+  PUSH(PC & 0x00FF);
+
+  // Set flags
+  SET_FLAG(STATUS_FLAG::INT_DISABLE);
+  SET_FLAG(STATUS_FLAG::B_FLAG);
+
+  // Push status and clear b flag
+  PUSH(STATUS_REGISTER);
+  CLEAR_FLAG(STATUS_FLAG::B_FLAG);
+
+  // Set PC
+  PC = IRQ_VECTOR;
+}
+
+// ANDs the accumulator with a memory value but does not affect any registers,
+// just sets flags.
+void CPU_6502::BIT(uint16_t addr) {
+
+  uint8_t temp = A & READ(addr);
+  if (temp == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (temp == 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+  if (temp == 0x40) {
+    SET_FLAG(STATUS_FLAG::OVERFLOW);
+  }
+}
 
 //==========================
 // CLEAR OPERATIONS - basically just calls the flag helper function

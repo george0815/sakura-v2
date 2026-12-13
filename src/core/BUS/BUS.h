@@ -29,7 +29,7 @@ public:
   // 2KB of internal RAM, range: $0000 - $07FF
   array<uint8_t, 2048> CPU_RAM;
 
-  // PRG RAM (if used
+  // PRG RAM (if used)
   vector<uint8_t> *PRG_RAM;
 
   // Total clock count, used for timing PPU/CPU
