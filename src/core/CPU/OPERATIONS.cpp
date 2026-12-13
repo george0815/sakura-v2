@@ -14,7 +14,16 @@
 void CPU_6502::ADC(uint16_t addr) {} // Add with carry
 
 // Bitwise AND, also set flags
-void CPU_6502::AND(uint16_t addr) {}
+void CPU_6502::AND(uint16_t addr) {
+
+  A &= READ(addr);
+  if (A == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (A & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
 void CPU_6502::ASL(uint16_t addr) {} // Arithmetic shift left
 
 //==========================
@@ -148,7 +157,17 @@ void CPU_6502::DEY(uint16_t addr) {
   }
 }
 
-void CPU_6502::EOR(uint16_t addr) {} // Bitware exclusive OR
+// Bitwise exclusive OR and set flags
+void CPU_6502::EOR(uint16_t addr) {
+
+  A ^= READ(addr);
+  if (A == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (A & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
 
 //==========================
 // INCREMENT OPERATIONS - increments registers/values in memory and sets flags
@@ -245,7 +264,17 @@ void CPU_6502::LSR(uint16_t addr) {} // Logical shift right
 
 void CPU_6502::NOP(uint16_t addr) { return; } // No operation
 
-void CPU_6502::ORA(uint16_t addr) {} // Bitwise OR
+// Bitwise OR and set flags
+void CPU_6502::ORA(uint16_t addr) {
+
+  A |= READ(addr);
+  if (A == 0x00) {
+    SET_FLAG(STATUS_FLAG::ZERO);
+  }
+  if (A & 0x80) {
+    SET_FLAG(STATUS_FLAG::NEG);
+  }
+}
 
 // Stack operations
 
