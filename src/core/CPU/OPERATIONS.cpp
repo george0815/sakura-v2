@@ -21,7 +21,39 @@ void CPU_6502::AND(uint16_t addr) {
   SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
   SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
-void CPU_6502::ASL(uint16_t addr) {} // Arithmetic shift left
+
+// Arithmetic shift left, one of the only 4 operations to use the accumulator
+// addressing mode, so we check for that. The carry flag is set to bit 7
+// pre-shift, then the val is left shifted 1 bit and the proper flags are set.
+void CPU_6502::ASL(uint16_t addr) {
+
+  // If accumulator addr mode
+  if (CURRENT_OPERATION == 0x0A) {
+
+    // Set carry flag to bit 0 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (A & 0x80));
+
+    A <<= 1;
+
+    SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+    SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
+
+  }
+
+  else {
+
+    uint8_t val = READ(addr);
+    // Set carry flag to bit 0 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (val & 0x80));
+
+    val <<= 1;
+
+    SET_FLAG(STATUS_FLAG::ZERO, (val == 0x00));
+    SET_FLAG(STATUS_FLAG::NEG, (val & 0x80));
+
+    WRITE(addr, val);
+  }
+}
 
 //==========================
 // BRANCH OPERATIONS - basically just calls the branch helper function
@@ -226,7 +258,8 @@ void CPU_6502::LDY(uint16_t addr) {
 }
 
 // Logical shift right, one of the only 4 operations to use the accumulator
-// addressing mode, so we check for that.
+// addressing mode, so we check for that. The carry flag is set to bit 0
+// pre-shift, then the val is right shifted 1 bit and the proper flags are set.
 void CPU_6502::LSR(uint16_t addr) {
 
   // If accumulator addr mode
