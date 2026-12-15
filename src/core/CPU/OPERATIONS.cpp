@@ -30,7 +30,7 @@ void CPU_6502::ASL(uint16_t addr) {
   // If accumulator addr mode
   if (CURRENT_OPERATION == 0x0A) {
 
-    // Set carry flag to bit 0 pre-shift
+    // Set carry flag to bit 7 pre-shift
     SET_FLAG(STATUS_FLAG::CARRY, (A & 0x80));
 
     A <<= 1;
@@ -43,7 +43,7 @@ void CPU_6502::ASL(uint16_t addr) {
   else {
 
     uint8_t val = READ(addr);
-    // Set carry flag to bit 0 pre-shift
+    // Set carry flag to bit 7 pre-shift
     SET_FLAG(STATUS_FLAG::CARRY, (val & 0x80));
 
     val <<= 1;
@@ -325,9 +325,99 @@ void CPU_6502::PLP(uint16_t addr) { STATUS_REGISTER = PULL(); }
 
 // Q - Z
 
-// Rotate
-void CPU_6502::ROL(uint16_t addr) {} // Rotate left
-void CPU_6502::ROR(uint16_t addr) {} // Rotate right
+// Rotate left, similar to ASL but the carry is shifted into bit 0 and bit 7 is
+// shifted into the carry. This operation also can use the accumulator
+// addressing mode, so we check for that.
+void CPU_6502::ROL(uint16_t addr) {
+
+  // If accumulator addr mode
+  if (CURRENT_OPERATION == 0x2A) {
+
+    // Save tmp carry value, will impliciy return 0x01 if set
+    uint8_t tmp_carry = GET_FLAG(STATUS_FLAG::CARRY);
+
+    // Set carry flag to bit 7 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (A & 0x80));
+
+    A >>= 1;
+
+    // Set bit 0 to old carry
+    A |= tmp_carry;
+
+    // Set flags
+    SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+    SET_FLAG(STATUS_FLAG::NEG, (A &= 0x80));
+
+  }
+
+  else {
+
+    // Save tmp carry value, will impliciy return 0x01 if set
+    uint8_t tmp_carry = GET_FLAG(STATUS_FLAG::CARRY);
+
+    uint8_t val = READ(addr);
+    // Set carry flag to bit 7 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (val & 0x80));
+
+    val <<= 1;
+
+    // Set bit 0 to old carry
+    val |= tmp_carry;
+
+    // Set flags
+    SET_FLAG(STATUS_FLAG::ZERO, (val == 0x00));
+    SET_FLAG(STATUS_FLAG::NEG, val &= 0x80);
+
+    WRITE(addr, val);
+  }
+}
+
+// Rotate right, similar to LSR but the carry is shifted into bit 7 and bit 0 is
+// shifted into the carry. This operation also can use the accumulator
+// addressing mode, so we check for that.
+void CPU_6502::ROR(uint16_t addr) {
+
+  // If accumulator addr mode
+  if (CURRENT_OPERATION == 0x6A) {
+
+    // Save tmp carry value, will impliciy return 0x01 if set
+    uint8_t tmp_carry = GET_FLAG(STATUS_FLAG::CARRY);
+
+    // Set carry flag to bit 0 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (A & 0x01));
+
+    A >>= 1;
+
+    // Set bit 7 to old carry
+    A |= (tmp_carry << 7);
+
+    // Set flags
+    SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
+    SET_FLAG(STATUS_FLAG::NEG, (A &= 0x80));
+
+  }
+
+  else {
+
+    // Save tmp carry value, will impliciy return 0x01 if set
+    uint8_t tmp_carry = GET_FLAG(STATUS_FLAG::CARRY);
+
+    uint8_t val = READ(addr);
+    // Set carry flag to bit 0 pre-shift
+    SET_FLAG(STATUS_FLAG::CARRY, (val & 0x01));
+
+    val >>= 1;
+
+    // Set bit 7 to old carry
+    val |= (tmp_carry << 7);
+
+    // Set flags
+    SET_FLAG(STATUS_FLAG::ZERO, (val == 0x00));
+    SET_FLAG(STATUS_FLAG::NEG, val &= 0x80);
+
+    WRITE(addr, val);
+  }
+}
 
 //==========================
 // RETURN OPERATIONS - pull the PC from the stack
