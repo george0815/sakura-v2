@@ -3,6 +3,9 @@
 #include <cstdint>
 #include <iostream>
 
+// TODO:: ADD COMMENTS EXPLAINING THE OVERALL STRUCTURE OF THE CPU
+// IMPLEMENTATION
+
 // Classic fetch -> decode -> execute
 void CPU_6502::CLOCK() {
 

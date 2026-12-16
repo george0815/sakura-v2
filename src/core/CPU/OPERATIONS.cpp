@@ -9,6 +9,8 @@
 // I organized them alphabetically rather than by function, although within each
 // alphabetical section they are actually organized by function lol
 
+// TODO: ADD MORE DETAILED COMMENTS REGARDING ADC AND SBC
+
 // A - C
 
 // Add with carry, adds the carry flag and a memory value to the accumulator and

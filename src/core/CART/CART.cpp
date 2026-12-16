@@ -14,6 +14,8 @@
 #include "../../ui/views/main_screen/bottom_row/submenus/log/log_component.h"
 #include "CART.h"
 
+// TODO:: FINISH COMMENTS
+
 using namespace std;
 using namespace UIState;      // I18nObject
 using namespace LogComponent; // AddLogEntry
@@ -33,15 +35,23 @@ using namespace LogComponent; // AddLogEntry
 // As some flags are not commonly supported by emulators, not everything will be
 // implemented at first, only the necessary functions.
 //
-// NOTE: In this project when I say "5th bit" or "2nd bit", I am NOT starting
-// from index 0. For example, with 0000 0100 I would say the "3rd" bit is set
+// On mappers: since in real life the NES cart contains the mapper chip, in this
+// implemtation the cart owns the mapper. When the CPU reads/writes to/from the
+// cart's address range
+//
+//
+// NOTE: In this file when I say "5th bit" or "2nd bit", I am NOT starting
+// from index 0. For example, with 0000 0100 I would say the "3rd" bit is set.
+// However my commments in CPU/OPERATIONS.cpp do go off index 0 (reason: I
+// implemented the operations while looking at/using nesdevwiki as a reference,
+// which goes off index 0).
 //==========================
 
 //==========================
 //  HELPER FUNCTIONS
 //==========================
 
-// Combinmes read flag and read rom helper functions, parses and loads ROM
+// Combines read flag and read rom helper functions, parses and loads ROM
 // metadata.
 int CART::READ_HEADER() {
 
@@ -536,15 +546,21 @@ int CART::CHECK_HEADER(array<uint8_t, 4> bytes) {
   }
 }
 
-// Read data the address from the CPU matches the range for PRG ROM/CHR
-// ROM/RAM
+// Passes address recieved from the cpu to the mapper read function.
 int CART::CART_CPU_READ(uint16_t addr, uint8_t &data) {
 
   // Pass mapped address as ref
   uint32_t mapped_addr;
-  if (MAPPER_CHIP->MAPPER_CPU_READ(addr, mapped_addr, data) == 0) {
 
-    if (mapped_addr == 0xFFFFFFFF) {
+  // Attempt mapper read and get return value
+  int mapper_return = MAPPER_CHIP->MAPPER_CPU_READ(addr, mapped_addr, data);
+
+  // 0 or 1 means the address fell into the addressable range
+  if (mapper_return == 0 || mapper_return == 1) {
+
+    // In some situations the mapper can directly set the data value
+    // (represented in this emulator by a return value of 1), so we just return.
+    if (mapper_return == 1) {
       return 0;
     } else {
       data = PRG_ROM[mapped_addr];

@@ -13,7 +13,8 @@
 // read/write to some other component like the system RAM or the PPU) or
 // read/write data to other components on the BUS.
 //
-// The memory map/addressable ranges of the CPU are as follows: TODO: add later
+// The memory map/addressable ranges of the CPU are as follows: TODO: ADD MEMORY
+// MAP
 //
 //
 //
