@@ -22,7 +22,14 @@ void CPU_6502::ADC(uint16_t addr) {
   // Set carry flag if unsigned overflow occured
   SET_FLAG(STATUS_FLAG::CARRY, (tmp > 0xFF));
 
-  // TODO: SET OVERFLOW FLAG
+  // Basically, if you add two numbers of the same sign and the result is a
+  // different sign (ex. postitive + postitive = negative), then overflow
+  // occured. (A ^ tmp) checks if the result is a different sign than A, and
+  // (val ^ tmp) checks if the result is a different sign than the memory value
+  // added to A. ANDing those two together checks if the result is a different
+  // sign than both of them, and & 0x80 gets the sign bit.
+  bool overflow = ((A ^ tmp) & (val ^ tmp)) & 0x80;
+  SET_FLAG(STATUS_FLAG::OVERFLOW, (~(A ^ val)));
 
   // Set neg and zero flags
   SET_FLAG(STATUS_FLAG::ZERO, (tmp == 0x0000));
