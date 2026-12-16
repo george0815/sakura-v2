@@ -1,5 +1,6 @@
 #include "CPU_6502.h"
 #include <cstdint>
+#include <iostream>
 
 /*
  * The 6502 contains 13 addressing modes in total, including 6 indexed (using
@@ -163,7 +164,13 @@ uint16_t CPU_6502::ACCUMULATOR() { return 0x0; }
 
 // Uses the byte fetch directly using the programming counter as the operand
 // itself.
-uint16_t CPU_6502::IMMEDIATE() { return PC++; }
+uint16_t CPU_6502::IMMEDIATE() {
+
+  uint8_t tmp = PC + 1;
+  std::cout << "#$" << static_cast<int>(READ(tmp)) << " ";
+
+  return PC++;
+}
 
 // Fetches an address from the zero page (the first addressable page). The NES
 // addressable memory range is made up of 256 pages, each with 256 bytes. So the

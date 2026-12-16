@@ -11,7 +11,9 @@ void CPU_6502::CLOCK() {
 
     // Fetch instruction using program counter the lookup opcode in the lookup
     // table
+    cout << hex << std::uppercase << static_cast<int>(PC) << " $";
     CURRENT_OPERATION = READ(PC++);
+    cout << hex << std::uppercase << static_cast<int>(CURRENT_OPERATION) << " ";
     INSTRUCTION current_instruction = LOOKUP_TABLE[CURRENT_OPERATION];
 
     // Set remaining cycles for instruction, also increment total cycles
@@ -21,7 +23,16 @@ void CPU_6502::CLOCK() {
     uint16_t addr = (this->*current_instruction.ADDR_MODE)();
 
     // For temp logging
-    std::cout << current_instruction.MNEMONIC << endl;
+    std::cout << current_instruction.MNEMONIC << " $" << hex << std::uppercase
+              << static_cast<int>(addr);
+
+    std::cout << " A:" << hex << std::uppercase << static_cast<int>(A);
+    std::cout << " X:" << hex << std::uppercase << static_cast<int>(X);
+    std::cout << " Y:" << hex << std::uppercase << static_cast<int>(Y);
+    std::cout << " P:" << hex << std::uppercase
+              << static_cast<int>(STATUS_REGISTER);
+    std::cout << " SP:" << hex << std::uppercase << static_cast<int>(SP)
+              << endl;
 
     (this->*current_instruction.OPERATION)(addr);
   }

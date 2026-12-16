@@ -47,8 +47,9 @@ public:
                      // that a value of FF for the stack pointer means that its
                      // empty, and that pushing something to the stack will
                      // decrease the SP to FE. Typically starts at 1FF
-  uint8_t STATUS_REGISTER = 0; // Status Register
-  uint16_t PC = 0;             // 2 byte program counter
+  uint8_t STATUS_REGISTER = 0 | 0x20; // Status Register (5th/6th is unused and
+                                      // always pushed as 1, so | 0x20)
+  uint16_t PC = 0;                    // 2 byte program counter
 
   enum STATUS_FLAG {
 

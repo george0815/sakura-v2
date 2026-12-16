@@ -1,5 +1,6 @@
 #include "../core/BUS/BUS.h"
 #include "../ui/state.h"
+#include "CPU/CPU_6502.h"
 #include <cassert>
 #include <iostream>
 #include <sys/types.h>
@@ -151,6 +152,7 @@ int main() {
 
   cout << "\nNESTEST.NES...\n" << endl;
   cartridge->READ_ROM(nestest);
+  test_cpu = new CPU_6502();
   BUS *bus = new BUS();
   PPU_RP2C0X *ppu = new PPU_RP2C0X();
 
@@ -172,9 +174,10 @@ int main() {
   //  addresssing.
   cout << "NESTEST STARTING INSTRUCTION CONFIRMED\n" << endl;
 
-  // Try clocking the BUS 100 times
+  // Set up expected CPU state and clock bus
   bus->CPU->PC = 0xC000;
   bus->CPU->SP = 0xFD;
+  bus->CPU->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
 
   for (int i = 0; i <= 100; i++) {
     bus->CLOCK();

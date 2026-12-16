@@ -60,28 +60,28 @@ void CPU_6502::ASL(uint16_t addr) {
 //==========================
 
 void CPU_6502::BCC(uint16_t addr) {
-  BRANCH(addr, !STATUS_FLAG::CARRY);
+  BRANCH(addr, !(STATUS_REGISTER & STATUS_FLAG::CARRY));
 } // Branch if carry clear
 void CPU_6502::BCS(uint16_t addr) {
-  BRANCH(addr, STATUS_FLAG::CARRY);
+  BRANCH(addr, STATUS_REGISTER & STATUS_FLAG::CARRY);
 } // Branch if carry set
 void CPU_6502::BEQ(uint16_t addr) {
-  BRANCH(addr, STATUS_FLAG::ZERO);
+  BRANCH(addr, STATUS_REGISTER & STATUS_FLAG::ZERO);
 } // Branch if equal
 void CPU_6502::BMI(uint16_t addr) {
-  BRANCH(addr, STATUS_FLAG::NEG);
+  BRANCH(addr, STATUS_REGISTER & STATUS_FLAG::NEG);
 } // Branch if minus
 void CPU_6502::BNE(uint16_t addr) {
-  BRANCH(addr, !STATUS_FLAG::ZERO);
+  BRANCH(addr, !(STATUS_REGISTER & STATUS_FLAG::ZERO));
 } // Branch if not equal
 void CPU_6502::BPL(uint16_t addr) {
-  BRANCH(addr, !STATUS_FLAG::NEG);
+  BRANCH(addr, !(STATUS_REGISTER & STATUS_FLAG::NEG));
 } // Branch if plus
 void CPU_6502::BVC(uint16_t addr) {
-  BRANCH(addr, !STATUS_FLAG::OVERFLOW);
+  BRANCH(addr, !(STATUS_REGISTER & STATUS_FLAG::OVERFLOW));
 } // Branch if overflow clear
 void CPU_6502::BVS(uint16_t addr) {
-  BRANCH(addr, STATUS_FLAG::OVERFLOW);
+  BRANCH(addr, STATUS_REGISTER & STATUS_FLAG::OVERFLOW);
 } // Branch if overflow set
 
 // Break (software IRQ), only way for the program to trigger an interrupt.
