@@ -11,7 +11,31 @@
 
 // A - C
 
-void CPU_6502::ADC(uint16_t addr) {} // Add with carry
+// Add with carry, adds the carry flag and a memory value to the accumulator and
+// set proper flags.
+void CPU_6502::ADC(uint16_t addr) {
+
+  // Get value and add
+  uint8_t val = READ(addr);
+  uint16_t tmp = A + val + static_cast<uint8_t>(GET_FLAG(STATUS_FLAG::CARRY));
+
+  // Set carry flag if unsigned overflow occured
+  SET_FLAG(STATUS_FLAG::CARRY, (tmp > 0xFF));
+
+  // Basically, if you add two numbers of the same sign and the result is a
+  // different sign (ex. postitive + postitive = negative), then overflow
+  // occured. (A ^ tmp) checks if the result is a different sign than A, and
+  // (val ^ tmp) checks if the result is a different sign than the memory value
+  // added to A. ANDing those two together checks if the result is a different
+  // sign than both of them, and & 0x80 gets the sign bit.
+  bool overflow = ((A ^ tmp) & (val ^ tmp)) & 0x80;
+  SET_FLAG(STATUS_FLAG::OVERFLOW, overflow);
+
+  // Set neg and zero flags, finally set A
+  SET_FLAG(STATUS_FLAG::ZERO, (tmp == 0x0000));
+  SET_FLAG(STATUS_FLAG::NEG, (tmp & 0x80));
+  A = tmp & 0x00FF;
+}
 
 // Bitwise AND, also set flags
 void CPU_6502::AND(uint16_t addr) {
@@ -443,7 +467,29 @@ void CPU_6502::RTS(uint16_t addr) {
   PC++;
 }
 
-void CPU_6502::SBC(uint16_t addr) {} // Subtract with carry
+// Subtract with carry, subtracts the carry flag and a memory value to the
+// accumulator and set proper flags.
+void CPU_6502::SBC(uint16_t addr) {
+
+  // Get value and subtract
+  uint8_t val = static_cast<uint16_t>(READ(addr)) ^
+                0x00FF; // Invert lower bits, 1 isn't added here (twos
+                        // complement) because the carry flag provides the 1. In
+                        // the case where the carry flag is clear,
+  int16_t tmp = A + val + static_cast<uint8_t>(GET_FLAG(STATUS_FLAG::CARRY));
+
+  // Set carry flag if unsigned underflow occured
+  SET_FLAG(STATUS_FLAG::CARRY, (tmp > 0xFF));
+
+  // Overflow works the same as in ADC
+  bool overflow = ((A ^ tmp) & (val ^ tmp)) & 0x80;
+  SET_FLAG(STATUS_FLAG::OVERFLOW, overflow);
+
+  // Set neg and zero flags, finally set A
+  SET_FLAG(STATUS_FLAG::ZERO, (tmp == 0x0000));
+  SET_FLAG(STATUS_FLAG::NEG, (tmp & 0x80));
+  A = tmp & 0x00FF;
+}
 
 //==========================
 // SET OPERATIONS - basically just calls the flag helper function
