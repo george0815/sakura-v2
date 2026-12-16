@@ -11,7 +11,23 @@
 
 // A - C
 
-void CPU_6502::ADC(uint16_t addr) {} // Add with carry
+// Add with carry, adds the carry flag and a memory value to the accumulator and
+// set proper flags.
+void CPU_6502::ADC(uint16_t addr) {
+
+  // Get value and add
+  uint8_t val = READ(addr);
+  uint16_t tmp = A + val + static_cast<uint8_t>(GET_FLAG(STATUS_FLAG::CARRY));
+
+  // Set carry flag if unsigned overflow occured
+  SET_FLAG(STATUS_FLAG::CARRY, (tmp > 0xFF));
+
+  // TODO: SET OVERFLOW FLAG
+
+  // Set neg and zero flags
+  SET_FLAG(STATUS_FLAG::ZERO, (tmp == 0x0000));
+  SET_FLAG(STATUS_FLAG::NEG, (tmp & 0x80));
+}
 
 // Bitwise AND, also set flags
 void CPU_6502::AND(uint16_t addr) {
