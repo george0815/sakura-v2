@@ -576,9 +576,15 @@ int CART::CART_CPU_WRITE(uint16_t addr, uint8_t data) {
 
   // Pass mapped address as ref
   uint32_t mapped_addr;
-  if (MAPPER_CHIP->MAPPER_CPU_WRITE(addr, mapped_addr, data)) {
 
-    if (mapped_addr == 0xFFFFFFFF) {
+  // Attempt mapper read and get return value
+  int mapper_return = MAPPER_CHIP->MAPPER_CPU_READ(addr, mapped_addr, data);
+
+  // In some situations the mapper can directly set the data value
+  // (represented in this emulator by a return value of 1), so we just return.
+  if (mapper_return == 0 | mapper_return == 1) {
+
+    if (mapper_return == 1) {
       return 0;
     } else {
       PRG_ROM[mapped_addr] = data;
