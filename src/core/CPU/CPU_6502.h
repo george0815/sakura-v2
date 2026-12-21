@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 // Main class representing the MOS 6502 CPU. For this emulator I went with a
 // lookup table appraach with the opcodes as oppossed to the mega-switch
@@ -114,6 +115,24 @@ public:
     void (CPU_6502::*OPERATION)(
         uint16_t addr); // Operation, pointer to function taking uint16_t
   };
+
+  // struct that hold the CPU state, as an instruction is executing the
+  // variables in the struct get assigned, and finally the whole things gets
+  // printed out at the end of the instruction. NOTE: Used strictly for logging,
+  // not for savestates.
+  struct CPU_STATE {
+
+    uint8_t OPCODE;
+    string MNEMONIC;
+    vector<uint8_t> OPERAND_BYTES;
+    uint16_t PROGRAM_COUNTER;
+    uint16_t ADDR;
+  };
+
+  CPU_STATE CURRENT_CPU_STATE;
+
+  // Prints CPU state to stdout
+  void PRINT_CPU_STATE();
 
   // Holds the current opeation being executed
   uint8_t CURRENT_OPERATION;

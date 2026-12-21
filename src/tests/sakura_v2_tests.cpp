@@ -179,7 +179,7 @@ int main() {
   bus->CPU->SP = 0xFD;
   bus->CPU->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
 
-  for (int i = 0; i <= 100; i++) {
+  for (int i = 0; i <= 98; i++) {
     bus->CLOCK();
   }
   return 0;
