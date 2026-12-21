@@ -175,11 +175,12 @@ int main() {
   cout << "NESTEST STARTING INSTRUCTION CONFIRMED\n" << endl;
 
   // Set up expected CPU state and clock bus
-  bus->CPU->PC = 0xC000;
   bus->CPU->SP = 0xFD;
+  bus->CPU->RESET();
+  bus->CPU->PC = 0xC000;
   bus->CPU->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
 
-  for (int i = 0; i <= 98; i++) {
+  for (int i = 0; i <= 100; i++) {
     bus->CLOCK();
   }
   return 0;

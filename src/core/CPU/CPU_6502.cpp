@@ -1,7 +1,7 @@
 #include "CPU_6502.h"
 #include "BUS/BUS.h"
 #include <cstdint>
-#include <iostream>
+#include <cstdio>
 
 // This class represents the MOS 6502 CPU. The overall structure is as follows.
 // There is a lookup table implemented as a 256 entry array of INSTRUCTION
@@ -31,30 +31,27 @@ void CPU_6502::CLOCK() {
   // If previous instruction finished
   if (REMAINING_CYCLES == 0) {
 
+    CURRENT_CPU_STATE.OPERAND_BYTES.clear();
+
     // Fetch instruction using program counter the lookup opcode in the lookup
     // table
-    cout << hex << std::uppercase << static_cast<int>(PC) << " $";
+    CURRENT_CPU_STATE.PROGRAM_COUNTER = PC; // Set for logging
     CURRENT_OPERATION = READ(PC++);
-    cout << hex << std::uppercase << static_cast<int>(CURRENT_OPERATION) << " ";
+
     INSTRUCTION current_instruction = LOOKUP_TABLE[CURRENT_OPERATION];
 
     // Set remaining cycles for instruction, also increment total cycles
+    CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP = TOTAL_CPU_CYCLES;
     REMAINING_CYCLES = current_instruction.CYLCES;
     TOTAL_CPU_CYCLES += current_instruction.CYLCES;
 
     uint16_t addr = (this->*current_instruction.ADDR_MODE)();
 
     // For temp logging
-    std::cout << current_instruction.MNEMONIC << " $" << hex << std::uppercase
-              << static_cast<int>(addr);
+    CURRENT_CPU_STATE.ADDR = addr;
 
-    std::cout << " A:" << hex << std::uppercase << static_cast<int>(A);
-    std::cout << " X:" << hex << std::uppercase << static_cast<int>(X);
-    std::cout << " Y:" << hex << std::uppercase << static_cast<int>(Y);
-    std::cout << " P:" << hex << std::uppercase
-              << static_cast<int>(STATUS_REGISTER);
-    std::cout << " SP:" << hex << std::uppercase << static_cast<int>(SP)
-              << endl;
+    // Print CPU state before operation is executed
+    PRINT_CPU_STATE();
 
     (this->*current_instruction.OPERATION)(addr);
   }
@@ -420,11 +417,11 @@ void CPU_6502::WRITE(uint16_t addr, uint8_t data) {
 // function. Condition is usually the return value of a GET_FLAG call.
 void CPU_6502::BRANCH(uint16_t target_addr, bool condition) {
 
-  // Cycle penalty for every branch instruction
-  TOTAL_CPU_CYCLES++;
-  REMAINING_CYCLES++;
-
   if (condition) {
+
+    // Cycle penalty for every branch taken
+    TOTAL_CPU_CYCLES++;
+    REMAINING_CYCLES++;
 
     // ANDing a value with 0xFF00
     //  checks if the high byte changed. For exmaple 00FF -> 0100 ; (OOFF &
@@ -444,7 +441,7 @@ void CPU_6502::BRANCH(uint16_t target_addr, bool condition) {
   }
 }
 
-// Connects CPU to the BUS
+// Connects CPU to the BUS.
 void CPU_6502::CONNECT_BUS(BUS *bus) { NES_BUS = bus; }
 
 /*---------------------------------
@@ -470,7 +467,7 @@ void CPU_6502::RESET() {
   X = 0x00;
   Y = 0x00;
   SP = 0xFF;
-  STATUS_REGISTER = 0x00;
+  STATUS_REGISTER = 0x00 | 0x20; // Unused bit always pushed as 1
 
   // Set cycles
   REMAINING_CYCLES = 7;
@@ -542,4 +539,22 @@ void CPU_6502::IRQ() {
 }
 
 // Prints CPU state to stdout
-void CPU_6502::PRINT_CPU_STATE() {}
+void CPU_6502::PRINT_CPU_STATE() {
+
+  // Print PC and current operation opcode byte
+  printf("%X %X", CURRENT_CPU_STATE.PROGRAM_COUNTER, CURRENT_OPERATION);
+
+  // Print all operand bytes if any
+  for (uint8_t byte : CURRENT_CPU_STATE.OPERAND_BYTES) {
+    printf(" %X", byte);
+  }
+
+  // Print mnemonic TODO: Make this use printf later
+  string mnemonic_str = LOOKUP_TABLE[CURRENT_OPERATION].MNEMONIC;
+  const char *mnemonic_cstr = mnemonic_str.c_str();
+
+  // Print used address and register state
+  printf(" %10s $%X A:%X X: %X Y:%X P:%X SP:%X CYC:%u\n", mnemonic_cstr,
+         CURRENT_CPU_STATE.ADDR, A, X, Y, STATUS_REGISTER, SP,
+         CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP);
+}

@@ -1,6 +1,5 @@
 #include "CPU_6502.h"
 #include <cstdint>
-#include <iostream>
 
 /*
  * The 6502 contains 13 addressing modes in total, including 6 indexed (using
@@ -24,6 +23,9 @@ uint16_t CPU_6502::ZERO_PAGE_INDEXED_X() {
 
   // Get the initial offset into the zero page
   uint8_t initial_offset = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(
+      initial_offset); // Add operand byte for logging
+
   // Add the contents of the X register
   uint16_t new_addr = initial_offset + X;
   // Mirror every 256 bytes/get just the remainder
@@ -37,6 +39,9 @@ uint16_t CPU_6502::ZERO_PAGE_INDEXED_Y() {
 
   // Get the initial offset into the zero page
   uint8_t initial_offset = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(
+      initial_offset); // Add operand byte for logging
+
   // Add the contents of the X register
   uint16_t new_addr = initial_offset + Y;
   // Mirror every 256 bytes/get just the remainder
@@ -49,8 +54,11 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_X() {
 
   // Get lo byte
   uint8_t lo_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(lo_byte); // Add for logging
+
   // Get hi byte
   uint8_t hi_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
 
   // Construct pre and post X register addtion addresses to check for page
   // crossing
@@ -74,8 +82,10 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
 
   // Get lo byte
   uint8_t lo_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(lo_byte); // Add for logging
   // Get hi byte
   uint8_t hi_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
 
   // Construct pre and post Y register addtion addresses to check for page
   // crossing
@@ -107,11 +117,13 @@ uint16_t CPU_6502::INDEXED_INDIRECT_X() {
   uint8_t tmp = (operand_byte + X) & 0x00FF;
   // Get lo byte
   uint8_t lo_byte = READ(tmp);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(lo_byte); // Add for logging
 
   // Same thing as above, but also add 1
   tmp = (operand_byte + X + 1) & 0x00FF;
   // Get lo byte
   uint8_t hi_byte = READ(tmp);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
 
   // Construct and return final address
   uint16_t final_addr = (hi_byte << 8) | lo_byte;
@@ -126,12 +138,15 @@ uint16_t CPU_6502::INDIRECT_INDEXED_Y() {
 
   // Get operand byte
   uint8_t operand_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(operand_byte); // Add for logging
 
   // Get lo byte
   uint8_t lo_byte = READ(operand_byte);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(lo_byte); // Add for logging
 
   // Get hi byte and mirror it every 256 bytes (zero page)
   uint8_t hi_byte = (READ(operand_byte + 1) & 0x00FF);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
 
   // Construct pre and post Y register addtion addresses to check for page
   // crossing
@@ -164,13 +179,7 @@ uint16_t CPU_6502::ACCUMULATOR() { return 0x0; }
 
 // Uses the byte fetch directly using the programming counter as the operand
 // itself.
-uint16_t CPU_6502::IMMEDIATE() {
-
-  uint8_t tmp = PC + 1;
-  std::cout << "#$" << static_cast<int>(READ(tmp)) << " ";
-
-  return PC++;
-}
+uint16_t CPU_6502::IMMEDIATE() { return PC++; }
 
 // Fetches an address from the zero page (the first addressable page). The NES
 // addressable memory range is made up of 256 pages, each with 256 bytes. So the
@@ -187,8 +196,10 @@ uint16_t CPU_6502::ABSOLUTE() {
 
   // Get lo byte
   uint8_t lo_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(lo_byte); // Add for logging
   // Get hi byte
   uint8_t hi_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
 
   // Construct address and return
   return (hi_byte << 8) | lo_byte;
@@ -198,7 +209,8 @@ uint16_t CPU_6502::ABSOLUTE() {
 // counter is a signed offset that will be applied to the PC
 uint16_t CPU_6502::RELATIVE() {
 
-  int8_t offset = static_cast<int8_t>(READ(PC++)); // get value as signed int
+  int8_t offset = static_cast<int8_t>(READ(PC++));   // get value as signed int
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(offset); // Add for logging
   // Apply to PC and return
   return (PC + offset);
 }
@@ -210,11 +222,14 @@ uint16_t CPU_6502::INDIRECT() {
 
   // Construct pointer to actual address
   uint8_t pointer_lo_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(pointer_lo_byte); // Add for logging
   uint8_t pointer_hi_byte = READ(PC++);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(pointer_hi_byte); // Add for logging
   uint16_t pointer_addr = (pointer_hi_byte << 8) | pointer_lo_byte;
 
   // Get lo byte of actual address and declare final addr and hi byte vars
   uint8_t lo_byte = READ(pointer_addr);
+  CURRENT_CPU_STATE.OPERAND_BYTES.push_back(lo_byte); // Add for logging
   uint8_t hi_byte = 0x00;
   uint16_t final_addr = 0x0000;
 
@@ -226,9 +241,11 @@ uint16_t CPU_6502::INDIRECT() {
   // the actual address wraps back to 0x00.
   if (pointer_lo_byte == 0xFF) { // Detect page boundary
     hi_byte = READ(pointer_addr & 0xFF00);
+    CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
   } else { // Proceed normally otherwise
     // Construct final address and return
     hi_byte = READ(pointer_addr + 1);
+    CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
   }
   final_addr = (hi_byte << 8) | lo_byte;
 

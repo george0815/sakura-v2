@@ -122,9 +122,8 @@ public:
   // not for savestates.
   struct CPU_STATE {
 
-    uint8_t OPCODE;
-    string MNEMONIC;
     vector<uint8_t> OPERAND_BYTES;
+    uint8_t TOTAL_CPU_CYCLES_BEFORE_OP;
     uint16_t PROGRAM_COUNTER;
     uint16_t ADDR;
   };
