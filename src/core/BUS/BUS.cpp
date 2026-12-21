@@ -13,11 +13,18 @@
 // read/write to some other component like the system RAM or the PPU) or
 // read/write data to other components on the BUS.
 //
-// The memory map/addressable ranges of the CPU are as follows: TODO: ADD MEMORY
-// MAP
-//
-//
-//
+// The memory map/addressable ranges of the CPU are as follows: TODO:
+// $0000 - $07FF, 2KB (0x800) internal RAM
+// $0800 - $0FFF, 2KB (0x800) mirrors the internal RAM address range
+// $1000 - $17FF, 2KB (0x800) mirrors the internal RAM address range
+// $1800 - $1FFF, 2KB (0x800) mirrors the internal RAM address range
+// $2000 - $2007, 8B (0x08) NES PPU registers
+// $2008 - $3FFF, 7.992KB (0x1FF8) mirrors NES PPU registers range
+// $4000 - $4017, NES AP and IO registers
+// $4018 - $401F, APU and I/O functionality (usually disabled)
+// $4020 - $FFFF, unmapped, available for cart use (see below)
+// $6000 - $7FFF, 8KB (0x2000) cart ram (when present)
+// $8000 - $FFFF, 32KB (0x2000) cart rom and mapper registers
 //==========================
 
 using namespace std;
