@@ -9,8 +9,6 @@
 // I organized them alphabetically rather than by function, although within each
 // alphabetical section they are actually organized by function lol
 
-// TODO: ADD MORE DETAILED COMMENTS REGARDING ADC AND SBC
-
 // A - C
 
 // Add with carry, adds the carry flag and a memory value to the accumulator and
@@ -470,14 +468,18 @@ void CPU_6502::RTS(uint16_t addr) {
 }
 
 // Subtract with carry, subtracts the carry flag and a memory value to the
-// accumulator and set proper flags.
+// accumulator and sets proper flags.
 void CPU_6502::SBC(uint16_t addr) {
 
   // Get value and subtract
-  uint8_t val = static_cast<uint16_t>(READ(addr)) ^
-                0x00FF; // Invert lower bits, 1 isn't added here (twos
-                        // complement) because the carry flag provides the 1. In
-                        // the case where the carry flag is clear,
+  uint16_t val = static_cast<uint16_t>(READ(addr)) ^
+                 0x00FF; // Invert lower bits, 1 isn't added here (two's
+                         // complement) because the carry flag provides the 1.
+                         // In the case where the carry flag is clear,
+
+  // two's complement = invert the bits and add 1 to get the negative of a
+  // number, since val is already inverted, adding the carry(if set) completes
+  // the process.
   int16_t tmp = A + val + static_cast<uint8_t>(GET_FLAG(STATUS_FLAG::CARRY));
 
   // Set carry flag if unsigned underflow occured
