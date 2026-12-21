@@ -3,8 +3,27 @@
 #include <cstdint>
 #include <iostream>
 
-// TODO:: ADD COMMENTS EXPLAINING THE OVERALL STRUCTURE OF THE CPU
-// IMPLEMENTATION
+// This class represents the MOS 6502 CPU. The overall structure is as follows.
+// There is a lookup table implemented as a 256 entry array of INSTRUCTION
+// structs, indexed by instruction opcode/byte.
+//
+// Each INSTRUCTION struct contains a pointer to an addressing mode fucntion and
+// an operation fucntion, as well as the amount of cylces the operation is
+// expected to take.
+//
+// The addressing mode function resolves the address the will be used by the
+// operation, page crossing cycle penalties are also handled here as well (in
+// addition to the branch helper fucntion). The operation fucntion then uses
+// that adderess (or no address if its implied), and executes the operation.
+//
+// At the start of the clock function the opcode is read in using the program
+// counter, then used to index into the lookup table and get the instruction.
+// The remaining cycles for that instruction is set, then the previously
+// mentioned addr mode and opeation functions are called. The remaining cycles
+// for the currently running operation is decremented every clock, and a new
+// instruction is read in when the previous one is finished (remaining cycles =
+// 0).
+//
 
 // Classic fetch -> decode -> execute
 void CPU_6502::CLOCK() {

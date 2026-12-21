@@ -36,8 +36,16 @@ using namespace LogComponent; // AddLogEntry
 // implemented at first, only the necessary functions.
 //
 // On mappers: since in real life the NES cart contains the mapper chip, in this
-// implemtation the cart owns the mapper. When the CPU reads/writes to/from the
-// cart's address range
+// implemtation the cart owns the mapper. When the CPU or PPU reads/writes
+// to/from and address, first the read/write function for the cart (defined in
+// this file) is called, the read/write function then calls the read/write
+// function of the mapper. If the address recieved from the PPU/CPU falls into
+// the mapper address range, then the mapper handles it and 0 is returned to the
+// call site in the bus. If it falls outside of the mapper's address range, then
+// -1 is returned and the address falls into another range and is handled
+// appropriately in the BUS's read/write functions.
+//
+//
 //
 //
 // NOTE: In this file when I say "5th bit" or "2nd bit", I am NOT starting
