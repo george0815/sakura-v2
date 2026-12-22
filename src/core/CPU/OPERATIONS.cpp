@@ -33,7 +33,7 @@ void CPU_6502::ADC(uint16_t addr) {
   SET_FLAG(STATUS_FLAG::OVERFLOW, overflow);
 
   // Set neg and zero flags, finally set A
-  SET_FLAG(STATUS_FLAG::ZERO, (tmp == 0x0000));
+  SET_FLAG(STATUS_FLAG::ZERO, ((tmp & 0x00FF) == 0x0000));
   SET_FLAG(STATUS_FLAG::NEG, (tmp & 0x80));
   A = tmp & 0x00FF;
 }
@@ -136,11 +136,12 @@ void CPU_6502::BRK(uint16_t addr) {
 // just sets flags.
 void CPU_6502::BIT(uint16_t addr) {
 
-  uint8_t temp = A & READ(addr);
+  uint8_t val = READ(addr);
+  uint8_t temp = A & val;
 
   SET_FLAG(STATUS_FLAG::ZERO, (temp == 0x00));
-  SET_FLAG(STATUS_FLAG::NEG, (temp & 0x80));
-  SET_FLAG(STATUS_FLAG::OVERFLOW, (temp & 0x40));
+  SET_FLAG(STATUS_FLAG::NEG, (val & 0x80));
+  SET_FLAG(STATUS_FLAG::OVERFLOW, (val & 0x40));
 }
 
 //==========================
@@ -248,10 +249,14 @@ void CPU_6502::JMP(uint16_t addr) { PC = addr; } // Jump
 // Jump to subroutine, push the PC to the stack then set the PC
 void CPU_6502::JSR(uint16_t addr) {
 
+  // NOTE: Since the PC is already incremented by the absolute addressing mode
+  // function, I decrement it here before pushing (since JSR pushed the last
+  // byte of the current operation, not the first byte of the next one.)
+
   // Push hi byte first
-  PUSH((PC & 0xFF00) >> 8);
+  PUSH(((PC - 1) & 0xFF00) >> 8);
   // then lo byte
-  PUSH(PC & 0x00FF);
+  PUSH((PC - 1) & 0x00FF);
 
   PC = addr;
 }
@@ -332,11 +337,7 @@ void CPU_6502::ORA(uint16_t addr) {
 // Push A to stack
 void CPU_6502::PHA(uint16_t addr) { PUSH(A); }
 // Sets B flag and pushes status to stack
-void CPU_6502::PHP(uint16_t addr) {
-
-  SET_FLAG(STATUS_FLAG::B_FLAG, true);
-  PUSH(STATUS_REGISTER);
-}
+void CPU_6502::PHP(uint16_t addr) { PUSH(STATUS_REGISTER | 0x10); }
 // Pull A from the stack and set flags
 void CPU_6502::PLA(uint16_t addr) {
 
@@ -345,8 +346,8 @@ void CPU_6502::PLA(uint16_t addr) {
   SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 }
 
-// Pull processor status from stack
-void CPU_6502::PLP(uint16_t addr) { STATUS_REGISTER = PULL(); }
+// Pull processor status from stack and clear b flag/set unused bit
+void CPU_6502::PLP(uint16_t addr) { STATUS_REGISTER = (PULL() & ~0x10) | 0x20; }
 
 // Q - Z
 
@@ -364,14 +365,14 @@ void CPU_6502::ROL(uint16_t addr) {
     // Set carry flag to bit 7 pre-shift
     SET_FLAG(STATUS_FLAG::CARRY, (A & 0x80));
 
-    A >>= 1;
+    A <<= 1;
 
     // Set bit 0 to old carry
     A |= tmp_carry;
 
     // Set flags
     SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
-    SET_FLAG(STATUS_FLAG::NEG, (A &= 0x80));
+    SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 
   }
 
@@ -391,7 +392,7 @@ void CPU_6502::ROL(uint16_t addr) {
 
     // Set flags
     SET_FLAG(STATUS_FLAG::ZERO, (val == 0x00));
-    SET_FLAG(STATUS_FLAG::NEG, val &= 0x80);
+    SET_FLAG(STATUS_FLAG::NEG, val & 0x80);
 
     WRITE(addr, val);
   }
@@ -406,7 +407,7 @@ void CPU_6502::ROR(uint16_t addr) {
   if (CURRENT_OPERATION == 0x6A) {
 
     // Save tmp carry value, will impliciy return 0x01 if set
-    uint8_t tmp_carry = GET_FLAG(STATUS_FLAG::CARRY);
+    bool tmp_carry = GET_FLAG(STATUS_FLAG::CARRY);
 
     // Set carry flag to bit 0 pre-shift
     SET_FLAG(STATUS_FLAG::CARRY, (A & 0x01));
@@ -418,7 +419,7 @@ void CPU_6502::ROR(uint16_t addr) {
 
     // Set flags
     SET_FLAG(STATUS_FLAG::ZERO, (A == 0x00));
-    SET_FLAG(STATUS_FLAG::NEG, (A &= 0x80));
+    SET_FLAG(STATUS_FLAG::NEG, (A & 0x80));
 
   }
 
@@ -438,7 +439,7 @@ void CPU_6502::ROR(uint16_t addr) {
 
     // Set flags
     SET_FLAG(STATUS_FLAG::ZERO, (val == 0x00));
-    SET_FLAG(STATUS_FLAG::NEG, val &= 0x80);
+    SET_FLAG(STATUS_FLAG::NEG, val & 0x80);
 
     WRITE(addr, val);
   }
@@ -452,24 +453,20 @@ void CPU_6502::ROR(uint16_t addr) {
 // from the stack
 void CPU_6502::RTI(uint16_t addr) {
 
-  STATUS_REGISTER = PULL();
+  STATUS_REGISTER = (PULL() & ~0x10) | 0x20;
   uint8_t lo_byte = PULL();
   uint8_t hi_byte = PULL();
   PC = (hi_byte << 8) | lo_byte;
 }
 
 // Return from subroutine, pulls the program counter from the stack then
-// increments the PC. NOTE: Since the program counter is already incremented in
-// the function for absolute addressing, the address pushed to JSR is already
-// the incremented PC, thus we dont increment it here.
+// increments the PC.
 void CPU_6502::RTS(uint16_t addr) {
 
   uint8_t lo_byte = PULL();
   uint8_t hi_byte = PULL();
   PC = (hi_byte << 8) | lo_byte;
-
-  // std::cout << "RTS PC BEFORE INCREMENT: " << hex << std::uppercase
-  //          << static_cast<int>(PC) << endl;
+  PC++;
 }
 
 // Subtract with carry, subtracts the carry flag and a memory value to the
@@ -495,7 +492,7 @@ void CPU_6502::SBC(uint16_t addr) {
   SET_FLAG(STATUS_FLAG::OVERFLOW, overflow);
 
   // Set neg and zero flags, finally set A
-  SET_FLAG(STATUS_FLAG::ZERO, (tmp == 0x0000));
+  SET_FLAG(STATUS_FLAG::ZERO, ((tmp & 0x00FF) == 0x0000));
   SET_FLAG(STATUS_FLAG::NEG, (tmp & 0x80));
   A = tmp & 0x00FF;
 }

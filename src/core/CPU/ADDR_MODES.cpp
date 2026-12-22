@@ -1,5 +1,6 @@
 #include "CPU_6502.h"
 #include <cstdint>
+#include <iostream>
 
 /*
  * The 6502 contains 13 addressing modes in total, including 6 indexed (using
@@ -70,6 +71,7 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_X() {
        PAGE_MASK_FF00)) { // Page crossed, cycle penalty
 
     REMAINING_CYCLES++;
+    TOTAL_CPU_CYCLES++;
   }
 
   // return final address
@@ -97,6 +99,7 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
        PAGE_MASK_FF00)) { // Page crossed, cycle penalty
 
     REMAINING_CYCLES++;
+    TOTAL_CPU_CYCLES++;
   }
 
   // return final address
@@ -137,15 +140,15 @@ uint16_t CPU_6502::INDEXED_INDIRECT_X() {
 uint16_t CPU_6502::INDIRECT_INDEXED_Y() {
 
   // Get operand byte
-  uint8_t operand_byte = READ(PC++);
+  uint16_t operand_byte = READ(PC++);
   CURRENT_CPU_STATE.OPERAND_BYTES.push_back(operand_byte); // Add for logging
 
   // Get lo byte
-  uint8_t lo_byte = READ(operand_byte);
+  uint16_t lo_byte = READ(operand_byte & 0x00FF);
   CURRENT_CPU_STATE.OPERAND_BYTES.push_back(lo_byte); // Add for logging
 
   // Get hi byte and mirror it every 256 bytes (zero page)
-  uint8_t hi_byte = (READ(operand_byte + 1) & 0x00FF);
+  uint16_t hi_byte = (READ((operand_byte + 1) & 0x00FF));
   CURRENT_CPU_STATE.OPERAND_BYTES.push_back(hi_byte); // Add for logging
 
   // Construct pre and post Y register addtion addresses to check for page
@@ -158,6 +161,7 @@ uint16_t CPU_6502::INDIRECT_INDEXED_Y() {
        PAGE_MASK_FF00)) { // Page crossed, cycle penalty
 
     REMAINING_CYCLES++;
+    TOTAL_CPU_CYCLES++;
   }
 
   // return final address

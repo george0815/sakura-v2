@@ -2,7 +2,9 @@
 #include "BUS/BUS.h"
 #include <cstdint>
 #include <cstdio>
+#include <fstream>
 #include <inttypes.h>
+#include <iostream>
 #include <sstream>
 
 // This class represents the MOS 6502 CPU. The overall structure is as follows.
@@ -49,6 +51,9 @@ void CPU_6502::CLOCK() {
 
     uint16_t addr = (this->*current_instruction.ADDR_MODE)();
 
+    // Since penalties such as page crossing can occur, set cycles in cpu state
+    // after calling addr mode function
+
     // For temp logging
     CURRENT_CPU_STATE.ADDR = addr;
 
@@ -63,6 +68,9 @@ void CPU_6502::CLOCK() {
 
 // Constructor, just sets up lookup table
 CPU_6502::CPU_6502() {
+
+  // Get ready for logging
+  LOG = ofstream("tmp.log");
 
   // lambda that just inserts an instruction at <opcode> index
   auto insert_inst = [this](uint8_t opcode, uint8_t cycles, string mnemonic,
@@ -544,7 +552,8 @@ void CPU_6502::IRQ() {
 void CPU_6502::PRINT_CPU_STATE() {
 
   // Print PC and current operation opcode byte
-  printf("%X %X", CURRENT_CPU_STATE.PROGRAM_COUNTER, CURRENT_OPERATION);
+  LOG << format("{:X} {:X}", CURRENT_CPU_STATE.PROGRAM_COUNTER,
+                CURRENT_OPERATION);
 
   // Print all operand bytes if any
   stringstream operand_bytes;
@@ -554,8 +563,7 @@ void CPU_6502::PRINT_CPU_STATE() {
 
   // Convert string of bytes to cstring
   string bytes_str = operand_bytes.str();
-  const char *bytes_cstr = bytes_str.c_str();
-  printf("%-8s", bytes_cstr);
+  LOG << format("{:8}", bytes_str);
 
   // Print mnemonic TODO: Make this use printf later
   string mnemonic_str = LOOKUP_TABLE[CURRENT_OPERATION].MNEMONIC;
@@ -563,7 +571,8 @@ void CPU_6502::PRINT_CPU_STATE() {
 
   // Print used address and register state (NOTE: PRUu64 is a macro for an
   // unsigned 64 bit integer for portabliity)
-  printf(" %-3s $%-6X A:%-2X X: %-2X Y:%-2X P:%-2X SP:%-2X CYC:%" PRIu64 " \n",
-         mnemonic_cstr, CURRENT_CPU_STATE.ADDR, A, X, Y, STATUS_REGISTER, SP,
-         CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP);
+  LOG << format(" {:3} {:6X} A:{:2X} X:{:2X} Y:{:2X} P:{:2X} SP:{:2X} CYC:{:d}"
+                " \n",
+                mnemonic_cstr, CURRENT_CPU_STATE.ADDR, A, X, Y, STATUS_REGISTER,
+                SP, CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP);
 }

@@ -183,8 +183,10 @@ int main() {
   bus->CPU->PC = 0xC000;
   bus->CPU->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
 
-  for (int i = 0; i <= 8000; i++) {
+  for (int i = 0; i <= 26000; i++) {
     bus->CLOCK();
   }
+
+  bus->CPU->LOG.close();
   return 0;
 }

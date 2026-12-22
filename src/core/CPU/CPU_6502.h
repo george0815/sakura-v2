@@ -3,6 +3,7 @@
 
 #include <array>
 #include <cstdint>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -127,8 +128,10 @@ public:
     uint16_t PROGRAM_COUNTER;
     uint16_t ADDR;
   };
-
+  // Holds current state cycles, PC, and address being used by the CPU
   CPU_STATE CURRENT_CPU_STATE;
+
+  ofstream LOG = ofstream("tmp.log");
 
   // Prints CPU state to stdout
   void PRINT_CPU_STATE();
