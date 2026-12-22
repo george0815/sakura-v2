@@ -459,16 +459,17 @@ void CPU_6502::RTI(uint16_t addr) {
 }
 
 // Return from subroutine, pulls the program counter from the stack then
-// increments the PC.
+// increments the PC. NOTE: Since the program counter is already incremented in
+// the function for absolute addressing, the address pushed to JSR is already
+// the incremented PC, thus we dont increment it here.
 void CPU_6502::RTS(uint16_t addr) {
 
   uint8_t lo_byte = PULL();
   uint8_t hi_byte = PULL();
   PC = (hi_byte << 8) | lo_byte;
 
-  // PC++ TODO:: Investiate this
-  std::cout << "RTS PC BEFORE INCREMENT: " << hex << std::uppercase
-            << static_cast<int>(PC) << endl;
+  // std::cout << "RTS PC BEFORE INCREMENT: " << hex << std::uppercase
+  //          << static_cast<int>(PC) << endl;
 }
 
 // Subtract with carry, subtracts the carry flag and a memory value to the

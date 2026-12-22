@@ -114,8 +114,8 @@ CPU_6502::CPU_6502() {
   insert_inst(0xF0, 2, "BEQ", &CPU_6502::RELATIVE, &CPU_6502::BEQ);
 
   // BIT
-  insert_inst(0x2C, 3, "BIT", &CPU_6502::ABSOLUTE, &CPU_6502::BIT);
-  insert_inst(0x24, 4, "BIT", &CPU_6502::ZERO_PAGE, &CPU_6502::BIT);
+  insert_inst(0x2C, 4, "BIT", &CPU_6502::ABSOLUTE, &CPU_6502::BIT);
+  insert_inst(0x24, 3, "BIT", &CPU_6502::ZERO_PAGE, &CPU_6502::BIT);
 
   // BMI
   insert_inst(0x30, 2, "BMI", &CPU_6502::RELATIVE, &CPU_6502::BMI);
