@@ -5,6 +5,9 @@
 #include <iostream>
 #include <sys/types.h>
 
+// TODO:: Do some more research on nestest.log, the RESET vector puts the PC at
+// C004, but nestest.log's first instruction is at C000
+
 /*
  * I was wondering how I was going to implement tests for the CPU and I
  * eventually landed on this.
@@ -175,12 +178,12 @@ int main() {
   cout << "NESTEST STARTING INSTRUCTION CONFIRMED\n" << endl;
 
   // Set up expected CPU state and clock bus
-  bus->CPU->SP = 0xFD;
   bus->CPU->RESET();
+  bus->CPU->SP = 0xFD;
   bus->CPU->PC = 0xC000;
   bus->CPU->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
 
-  for (int i = 0; i <= 100; i++) {
+  for (int i = 0; i <= 8000; i++) {
     bus->CLOCK();
   }
   return 0;

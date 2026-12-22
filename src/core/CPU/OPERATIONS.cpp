@@ -1,5 +1,6 @@
 #include "CPU_6502.h"
 #include <cstdint>
+#include <iostream>
 
 // This file contains all the operations such as LDA, INX, CLC, etc
 // Each operation takes in an addr (usually recieved from the addr mode function
@@ -464,7 +465,10 @@ void CPU_6502::RTS(uint16_t addr) {
   uint8_t lo_byte = PULL();
   uint8_t hi_byte = PULL();
   PC = (hi_byte << 8) | lo_byte;
-  PC++;
+
+  // PC++ TODO:: Investiate this
+  std::cout << "RTS PC BEFORE INCREMENT: " << hex << std::uppercase
+            << static_cast<int>(PC) << endl;
 }
 
 // Subtract with carry, subtracts the carry flag and a memory value to the

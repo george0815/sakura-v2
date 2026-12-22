@@ -2,6 +2,8 @@
 #include "BUS/BUS.h"
 #include <cstdint>
 #include <cstdio>
+#include <inttypes.h>
+#include <sstream>
 
 // This class represents the MOS 6502 CPU. The overall structure is as follows.
 // There is a lookup table implemented as a 256 entry array of INSTRUCTION
@@ -365,7 +367,7 @@ void CPU_6502::PUSH(uint8_t data) {
       (0x01 << 8) |
       SP; // Construct full address, for example if the SP is FC: 0x01FC
 
-  // WRITE(full_stack_addr, data)
+  WRITE(full_stack_addr, data);
 
   SP--; // Increment SP (remember: descending stack so deccrementing is
         // incrementing)
@@ -545,16 +547,23 @@ void CPU_6502::PRINT_CPU_STATE() {
   printf("%X %X", CURRENT_CPU_STATE.PROGRAM_COUNTER, CURRENT_OPERATION);
 
   // Print all operand bytes if any
+  stringstream operand_bytes;
   for (uint8_t byte : CURRENT_CPU_STATE.OPERAND_BYTES) {
-    printf(" %X", byte);
+    operand_bytes << " " << uppercase << hex << static_cast<int>(byte);
   }
+
+  // Convert string of bytes to cstring
+  string bytes_str = operand_bytes.str();
+  const char *bytes_cstr = bytes_str.c_str();
+  printf("%-8s", bytes_cstr);
 
   // Print mnemonic TODO: Make this use printf later
   string mnemonic_str = LOOKUP_TABLE[CURRENT_OPERATION].MNEMONIC;
   const char *mnemonic_cstr = mnemonic_str.c_str();
 
-  // Print used address and register state
-  printf(" %10s $%X A:%X X: %X Y:%X P:%X SP:%X CYC:%u\n", mnemonic_cstr,
-         CURRENT_CPU_STATE.ADDR, A, X, Y, STATUS_REGISTER, SP,
+  // Print used address and register state (NOTE: PRUu64 is a macro for an
+  // unsigned 64 bit integer for portabliity)
+  printf(" %-3s $%-6X A:%-2X X: %-2X Y:%-2X P:%-2X SP:%-2X CYC:%" PRIu64 " \n",
+         mnemonic_cstr, CURRENT_CPU_STATE.ADDR, A, X, Y, STATUS_REGISTER, SP,
          CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP);
 }

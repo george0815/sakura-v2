@@ -123,7 +123,7 @@ public:
   struct CPU_STATE {
 
     vector<uint8_t> OPERAND_BYTES;
-    uint8_t TOTAL_CPU_CYCLES_BEFORE_OP;
+    uint64_t TOTAL_CPU_CYCLES_BEFORE_OP;
     uint16_t PROGRAM_COUNTER;
     uint16_t ADDR;
   };
