@@ -1,6 +1,5 @@
 #include "CPU_6502.h"
 #include <cstdint>
-#include <iostream>
 
 /*
  * The 6502 contains 13 addressing modes in total, including 6 indexed (using

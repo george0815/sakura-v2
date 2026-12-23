@@ -183,10 +183,87 @@ int main() {
   bus->CPU->PC = 0xC000;
   bus->CPU->SET_FLAG(CPU_6502::STATUS_FLAG::INT_DISABLE, true);
 
-  for (int i = 0; i <= 26000; i++) {
+  cout << "EXECUTING AUTOMATED TEST SUITE AT PC: C000\n" << endl;
+
+  // Test up to 5000 instructions (about 15000 cycles).
+  // NOTE: It only goes to 5000th instructions because after that, nestest
+  // begins testing unofficial/illegal opcodes, which are currently
+  // implementated in this emulator.
+  for (int i = 0; i <= 14575; i++) {
+
+    // 1000th INSTRUCTION
+    if (bus->CPU->CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP == 2341) {
+
+      assert(bus->CPU->CURRENT_CPU_STATE.A == 0x00);
+      assert(bus->CPU->CURRENT_CPU_STATE.X == 0x55);
+      assert(bus->CPU->CURRENT_CPU_STATE.Y == 0x69);
+      assert(bus->CPU->CURRENT_CPU_STATE.P == 0x67);
+      assert(bus->CPU->CURRENT_CPU_STATE.SP == 0xFB);
+      assert(bus->CPU->CURRENT_CPU_STATE.PROGRAM_COUNTER == 0xCF2B);
+      assert(bus->CPU->CURRENT_OPERATION == 0x30);
+
+      cout << "ACCURATE UP TO 1000 INSTRUCTIONS" << endl;
+    }
+
+    // 2000th INSTRUCTION
+    if (bus->CPU->CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP == 5478) {
+
+      assert(bus->CPU->CURRENT_CPU_STATE.A == 0x3F);
+      assert(bus->CPU->CURRENT_CPU_STATE.X == 0x9D);
+      assert(bus->CPU->CURRENT_CPU_STATE.Y == 0x40);
+      assert(bus->CPU->CURRENT_CPU_STATE.P == 0x65);
+      assert(bus->CPU->CURRENT_CPU_STATE.SP == 0xFB);
+      assert(bus->CPU->CURRENT_CPU_STATE.PROGRAM_COUNTER == 0xD3E7);
+      assert(bus->CPU->CURRENT_OPERATION == 0x20);
+
+      cout << "ACCURATE UP TO 2000 INSTRUCTIONS" << endl;
+    }
+
+    // 3000th INSTRUCTION
+    if (bus->CPU->CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP == 8643) {
+
+      assert(bus->CPU->CURRENT_CPU_STATE.A == 0x00);
+      assert(bus->CPU->CURRENT_CPU_STATE.X == 0x55);
+      assert(bus->CPU->CURRENT_CPU_STATE.Y == 0xE4);
+      assert(bus->CPU->CURRENT_CPU_STATE.P == 0xE5);
+      assert(bus->CPU->CURRENT_CPU_STATE.SP == 0xFB);
+      assert(bus->CPU->CURRENT_CPU_STATE.PROGRAM_COUNTER == 0xD8C3);
+      assert(bus->CPU->CURRENT_OPERATION == 0x10);
+
+      cout << "ACCURATE UP TO 3000 INSTRUCTIONS" << endl;
+    }
+
+    // 4000th INSTRUCTION
+    if (bus->CPU->CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP == 11527) {
+
+      assert(bus->CPU->CURRENT_CPU_STATE.A == 0x00);
+      assert(bus->CPU->CURRENT_CPU_STATE.X == 0x78);
+      assert(bus->CPU->CURRENT_CPU_STATE.Y == 0x20);
+      assert(bus->CPU->CURRENT_CPU_STATE.P == 0x26);
+      assert(bus->CPU->CURRENT_CPU_STATE.SP == 0xF9);
+      assert(bus->CPU->CURRENT_CPU_STATE.PROGRAM_COUNTER == 0xF973);
+      assert(bus->CPU->CURRENT_OPERATION == 0xA9);
+
+      cout << "ACCURATE UP TO 4000 INSTRUCTIONS" << endl;
+    }
+
+    // 5000th INSTRUCTION
+    if (bus->CPU->CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP == 14567) {
+
+      assert(bus->CPU->CURRENT_CPU_STATE.A == 0xFF);
+      assert(bus->CPU->CURRENT_CPU_STATE.X == 0x97);
+      assert(bus->CPU->CURRENT_CPU_STATE.Y == 0x4E);
+      assert(bus->CPU->CURRENT_CPU_STATE.P == 0xA5);
+      assert(bus->CPU->CURRENT_CPU_STATE.SP == 0xF9);
+      assert(bus->CPU->CURRENT_CPU_STATE.PROGRAM_COUNTER == 0xC6B2);
+      assert(bus->CPU->CURRENT_OPERATION == 0x48);
+
+      cout << "ACCURATE UP TO 5000 INSTRUCTIONS" << endl;
+    }
+
     bus->CLOCK();
   }
+  cout << "\nDONE" << endl;
 
-  bus->CPU->LOG.close();
   return 0;
 }

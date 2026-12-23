@@ -127,13 +127,18 @@ public:
     vector<uint8_t> OPERAND_BYTES;
     uint64_t TOTAL_CPU_CYCLES_BEFORE_OP;
     uint16_t PROGRAM_COUNTER;
+    uint8_t A;
+    uint8_t X;
+    uint8_t Y;
+    uint8_t P;
+    uint8_t SP;
     uint16_t ADDR;
   };
   // Holds current state cycles, PC, and address being used by the CPU
   CPU_STATE CURRENT_CPU_STATE;
 
   // Log file
-  ofstream LOG = ofstream("tmp.log");
+  ofstream LOG;
 
   // Prints CPU state to stdout
   void PRINT_CPU_STATE();

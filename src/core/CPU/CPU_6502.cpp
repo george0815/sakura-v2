@@ -1,7 +1,6 @@
 #include "CPU_6502.h"
 #include "BUS/BUS.h"
 #include <cstdint>
-#include <fstream>
 #include <inttypes.h>
 #include <iostream>
 #include <sstream>
@@ -53,13 +52,29 @@ void CPU_6502::CLOCK() {
     // Since penalties such as page crossing can occur, set cycles in cpu state
     // after calling addr mode function
 
-    // For temp logging
+    // Record CPU state before instruction execution (for logging and comparing
+    // against nestest.log)
     CURRENT_CPU_STATE.ADDR = addr;
+    CURRENT_CPU_STATE.A = A;
+    CURRENT_CPU_STATE.X = X;
+    CURRENT_CPU_STATE.Y = Y;
+    CURRENT_CPU_STATE.SP = SP;
+    CURRENT_CPU_STATE.P = STATUS_REGISTER;
 
     // Print CPU state before operation is executed
-    PRINT_CPU_STATE();
+    // PRINT_CPU_STATE(); NOTE: Implemented a log toggle later.
 
+    // Finally execute instruction
     (this->*current_instruction.OPERATION)(addr);
+
+  } else {
+
+    // Clear cycle count in CPU state, this is because the count isnt updated on
+    // every bus clock, just when a new instruction is read in, so this is
+    // needed so that "if (CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP ==
+    // <number>)" in the testing code doesn't execute multiple times for one
+    // instruction.
+    CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP = 0;
   }
 
   REMAINING_CYCLES--;
@@ -67,9 +82,6 @@ void CPU_6502::CLOCK() {
 
 // Constructor, just sets up lookup table
 CPU_6502::CPU_6502() {
-
-  // Get ready for logging
-  LOG = ofstream("tmp.log");
 
   // lambda that just inserts an instruction at <opcode> index
   auto insert_inst = [this](uint8_t opcode, bool page_cross_penalty,
@@ -611,8 +623,8 @@ void CPU_6502::IRQ() {
 void CPU_6502::PRINT_CPU_STATE() {
 
   // Print PC and current operation opcode byte
-  cerr << format("{:X} {:X}", CURRENT_CPU_STATE.PROGRAM_COUNTER,
-                 CURRENT_OPERATION);
+  LOG << format("{:X} {:X}", CURRENT_CPU_STATE.PROGRAM_COUNTER,
+                CURRENT_OPERATION);
 
   // Print all operand bytes if any
   stringstream operand_bytes;
@@ -622,7 +634,7 @@ void CPU_6502::PRINT_CPU_STATE() {
 
   // Convert string of bytes to cstring
   string bytes_str = operand_bytes.str();
-  cerr << format("{:8}", bytes_str);
+  LOG << format("{:8}", bytes_str);
 
   // Print mnemonic TODO: Make this use printf later
   string mnemonic_str = LOOKUP_TABLE[CURRENT_OPERATION].MNEMONIC;
@@ -630,9 +642,8 @@ void CPU_6502::PRINT_CPU_STATE() {
 
   // Print used address and register state (NOTE: PRUu64 is a macro for an
   // unsigned 64 bit integer for portabliity)
-  cerr << format(" {:3} {:6X} A:{:2X} X:{:2X} Y:{:2X} P:{:2X} SP:{:2X} CYC:{:d}"
-                 " \n",
-                 mnemonic_cstr, CURRENT_CPU_STATE.ADDR, A, X, Y,
-                 STATUS_REGISTER, SP,
-                 CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP);
+  LOG << format(" {:3} {:6X} A:{:2X} X:{:2X} Y:{:2X} P:{:2X} SP:{:2X} CYC:{:d}"
+                " \n",
+                mnemonic_cstr, CURRENT_CPU_STATE.ADDR, A, X, Y, STATUS_REGISTER,
+                SP, CURRENT_CPU_STATE.TOTAL_CPU_CYCLES_BEFORE_OP);
 }
