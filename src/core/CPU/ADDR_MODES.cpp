@@ -66,9 +66,10 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_X() {
   uint16_t new_addr_pre_addition = (hi_byte << 8) | lo_byte;
   uint16_t new_addr_post_addition = new_addr_pre_addition + X;
 
-  if ((new_addr_pre_addition & PAGE_MASK_FF00) !=
-      (new_addr_post_addition &
-       PAGE_MASK_FF00)) { // Page crossed, cycle penalty
+  if (LOOKUP_TABLE[CURRENT_OPERATION].PAGE_CROSS_PENALTY &&
+      ((new_addr_pre_addition & PAGE_MASK_FF00) !=
+       (new_addr_post_addition &
+        PAGE_MASK_FF00))) { // Page crossed, cycle penalty
 
     REMAINING_CYCLES++;
     TOTAL_CPU_CYCLES++;
@@ -94,9 +95,10 @@ uint16_t CPU_6502::ABSOLUTE_INDEXED_Y() {
   uint16_t new_addr_pre_addition = (hi_byte << 8) | lo_byte;
   uint16_t new_addr_post_addition = new_addr_pre_addition + Y;
 
-  if ((new_addr_pre_addition & PAGE_MASK_FF00) !=
-      (new_addr_post_addition &
-       PAGE_MASK_FF00)) { // Page crossed, cycle penalty
+  if (LOOKUP_TABLE[CURRENT_OPERATION].PAGE_CROSS_PENALTY &&
+      ((new_addr_pre_addition & PAGE_MASK_FF00) !=
+       (new_addr_post_addition &
+        PAGE_MASK_FF00))) { // Page crossed, cycle penalty
 
     REMAINING_CYCLES++;
     TOTAL_CPU_CYCLES++;
@@ -156,9 +158,10 @@ uint16_t CPU_6502::INDIRECT_INDEXED_Y() {
   uint16_t new_addr_pre_addition = ((hi_byte << 8) | lo_byte);
   uint16_t new_addr_post_addition = new_addr_pre_addition + Y;
 
-  if ((new_addr_pre_addition & PAGE_MASK_FF00) !=
-      (new_addr_post_addition &
-       PAGE_MASK_FF00)) { // Page crossed, cycle penalty
+  if (LOOKUP_TABLE[CURRENT_OPERATION].PAGE_CROSS_PENALTY &&
+      ((new_addr_pre_addition & PAGE_MASK_FF00) !=
+       (new_addr_post_addition &
+        PAGE_MASK_FF00))) { // Page crossed, cycle penalty
 
     REMAINING_CYCLES++;
     TOTAL_CPU_CYCLES++;
@@ -215,7 +218,7 @@ uint16_t CPU_6502::RELATIVE() {
 
   int8_t offset = static_cast<int8_t>(READ(PC++));   // get value as signed int
   CURRENT_CPU_STATE.OPERAND_BYTES.push_back(offset); // Add for logging
-  // Apply to PC and return
+  //  Apply to PC and return
   return (PC + offset);
 }
 

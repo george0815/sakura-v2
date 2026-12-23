@@ -190,7 +190,14 @@ void CPU_6502::CPY(uint16_t addr) {
 // Decrement memory and set flags
 void CPU_6502::DEC(uint16_t addr) {
 
+  if (CURRENT_OPERATION == 0xDE) {
+    cout << "TEST:" << uppercase << hex << static_cast<int>(addr);
+  }
+
   uint8_t value = (READ(addr) - 1) & 0x00FF;
+  if (CURRENT_OPERATION == 0xDE) {
+    cout << "VAL:" << uppercase << hex << static_cast<int>(value);
+  }
   WRITE(addr, value);
   SET_FLAG(STATUS_FLAG::ZERO, (value == 0x00));
   SET_FLAG(STATUS_FLAG::NEG, (value & 0x80));

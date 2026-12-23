@@ -109,6 +109,7 @@ public:
   struct INSTRUCTION {
 
     string MNEMONIC;
+    bool PAGE_CROSS_PENALTY;
     uint8_t CYLCES; // cycles that the instruction will take to complete
     uint16_t (
         CPU_6502::*ADDR_MODE)(); // addressing mode, pointer to a function that
@@ -131,6 +132,7 @@ public:
   // Holds current state cycles, PC, and address being used by the CPU
   CPU_STATE CURRENT_CPU_STATE;
 
+  // Log file
   ofstream LOG = ofstream("tmp.log");
 
   // Prints CPU state to stdout

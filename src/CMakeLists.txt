@@ -104,4 +104,10 @@ target_include_directories(sakura-v2-tests PRIVATE core)
 target_link_libraries(sakura-v2-tests PRIVATE common_deps)
 target_link_libraries(sakura-v2 PRIVATE common_deps)
 
+#ASAN 
+target_link_options(sakura-v2-tests PRIVATE -fsanitize=address)
+target_compile_options(sakura-v2-tests PRIVATE -fsanitize=address)
+
+
+
 add_test(NAME sakura-v2-tests COMMAND sakura-v2-tests) # add build target as a test
